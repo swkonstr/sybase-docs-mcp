@@ -59,6 +59,7 @@ def _no_patterns_response(code: str, product: str) -> dict:
         "code": code,
         "product": product,
         "valid": True,
+        "errors": [],
         "warnings": [],
         "info": [
             {
@@ -247,10 +248,17 @@ def validate_code(code: str, product: str = "ase15.5") -> dict:
         Dict with:
         - code: the input code
         - product: product validated against
-        - valid: bool — True only if warnings is empty.
-          Info messages do NOT affect validity.
+        - valid: bool — True only if errors is empty.
+          Soft warnings (e.g. unknown user-defined functions) do NOT affect
+          validity; hard alien-dialect errors do.
+        - errors: list of dicts with 'type', 'dialect', 'construct' and
+          'message'. Types:
+            - "alien_dialect": construct from MSSQL/Oracle/PostgreSQL/MySQL
+              that is not documented for ASE 15.5 (also has 'category' and
+              'construct')
         - warnings: list of dicts with 'type' and 'message'. Types:
-            - "unknown_function": function not in docs (also has 'function')
+            - "unknown_function": function not in docs (also has 'function'
+              and optional 'did_you_mean')
             - "multi_row_values": INSERT...VALUES with multiple rows (ASE 15.7+)
             - "parse_error": sqlparse could not parse the code
         - info: list of dicts with 'type' and 'message'. Types:
@@ -266,13 +274,17 @@ def validate_code(code: str, product: str = "ase15.5") -> dict:
             - "no_patterns": patterns not built for this product
 
     Use cases:
+        - Catch SQL that looks like ASE 15.5 but contains MSSQL/Oracle/PG/MySQL
+          constructs (code hallucinations)
         - Verify SQL uses documented ASE 15.5 functions
         - Check PowerScript uses documented PB 12.5 methods
         - Catch typos in function names or deprecated syntax
 
     Example:
         validate_code("SELECT getdate(), my_func()", product="ase15.5")
-        → warns that "my_func" is not a documented ASE function
+        → soft warning that "my_func" is not a documented ASE function
+        validate_code("SELECT TRY_CAST(x AS int)", product="ase15.5")
+        → hard error: TRY_CAST is an MSSQL-only construct
     """
     db = _get_pattern_db(product)
     if db is None:

@@ -172,15 +172,21 @@ SQL-паттерны собираются автоматически на шаг
 ## Валидатор кода (`validate_code`)
 
 MCP tool, который проверяет код на соответствие задокументированным паттернам продукта.
-Для ASE 15.5 — sqlparse AST (SQL). Для PB 12.5 — regex (PowerScript) + embedded SQL → SqlPatternDB.
+Для ASE 15.5 — sqlparse AST (SQL) + чёрный список чужеродных диалектов. Для PB 12.5 — regex (PowerScript) + embedded SQL → SqlPatternDB.
 
 ### SQL-валидатор (ASE 15.5)
 
 **Как это работает:**
 
-1. **Сборка паттернов**: `scripts/build_sql_patterns.py` читает 4442 ASE code-блоков из `docs/chunks/chunks.jsonl`, парсит их через sqlparse, извлекает функции и типы операторов. Результат — `docs/sql_patterns_ase15.5.json`.
-2. **Валидация**: `lib/sql_validator.py:SqlPatternDB` загружает паттерны (code + syntax layers), парсит входной SQL, сравнивает функции с известными, проверяет anti-patterns. Функция найдена в code-блоках → known; найдена в Syntax-разделах → info `syntax_ref`; не найдена → warning `unknown_function`.
-3. **Проверки**:
+1. **Сборка паттернов**: `scripts/build_sql_patterns.py` читает ASE code-блоки из `docs/chunks/chunks.jsonl`, парсит их через sqlparse, извлекает функции и типы операторов. Результат — `docs/sql_patterns_ase15.5.json`. Syntax-разделы собираются в `docs/syntax_patterns_ase15.5.json`.
+2. **Чёрный список диалектов**: `docs/alien_dialect_ase15.5.json` — hand-curated набор конструкций из MSSQL, Oracle, PostgreSQL и MySQL, отсутствующих в ASE 15.5. Загружается `SqlPatternDB` вместе с паттернами.
+3. **Валидация**: `lib/sql_validator.py:SqlPatternDB` парсит входной SQL и проверяет три слоя:
+   - **Слой 1 (code)** — функция найдена в примерах документации → known
+   - **Слой 2 (syntax)** — функция найдена в Syntax-разделах → info `syntax_ref`
+   - **Слой 3 (alien)** — конструкция из чужого диалекта → hard `error` `alien_dialect`, `valid` становится `false`
+   - **Неизвестное, но не alien** — soft `warning` `unknown_function` с опциональным `did_you_mean`; `valid` не меняется (возможно, пользовательская процедура)
+4. **Проверки**:
+   - **Чужеродные диалекты** — `TRY_CAST`, `MERGE`, `OFFSET ... FETCH`, `sys.tables`, `DUAL`, `LIMIT ... OFFSET`, `AUTO_INCREMENT` и ~90 других правил
    - **Неизвестные функции** — имена в позиции `func(...)` не найдены в документации
    - **Multi-row VALUES** — `INSERT ... VALUES (...), (...)` требует ASE 15.7+
    - **Quoted identifiers** — `"col"` требует `SET QUOTED_IDENTIFIER ON`

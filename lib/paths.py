@@ -21,3 +21,7 @@ def ps_patterns_path(product: str) -> Path:
 
 def syntax_patterns_path(product: str) -> Path:
     return ROOT / "docs" / f"syntax_patterns_{product}.json"
+
+
+def alien_dialect_path(product: str) -> Path:
+    return ROOT / "docs" / f"alien_dialect_{product}.json"

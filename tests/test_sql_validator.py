@@ -8,13 +8,71 @@ from unittest.mock import patch
 from lib.sql_validator import SqlPatternDB
 
 
-def _make_patterns(tmp_path: Path, *, syntax: list[str] | None = None) -> SqlPatternDB:
+def _make_alien_dialect(tmp_path: Path) -> Path:
+    """Create a minimal alien-dialect blacklist for tests."""
+    alien = {
+        "product": "ase15.5",
+        "functions": {
+            "try_cast": {"dialect": "mssql", "message": "TRY_CAST is MSSQL-only"},
+            "iif": {"dialect": "mssql", "message": "IIF is MSSQL-only"},
+            "nvl": {"dialect": "oracle", "message": "NVL is Oracle-only"},
+        },
+        "statements": {
+            "merge": {"dialect": "mssql", "message": "MERGE is MSSQL-only"},
+        },
+        "clauses": {
+            "offset_fetch": {
+                "dialect": "mssql",
+                "pattern": (
+                    "\\bOFFSET\\s+\\d+\\s+ROWS\\b.*?"
+                    "\\bFETCH\\s+(?:FIRST|NEXT)\\s+\\d+\\s+ROWS\\b"
+                ),
+                "message": "OFFSET ... FETCH is MSSQL-only",
+            },
+            "top_parens": {
+                "dialect": "mssql",
+                "pattern": "\\bTOP\\s*\\(\\s*\\d+\\s*\\)",
+                "message": "TOP (n) is MSSQL-only",
+            },
+            "dual_table": {
+                "dialect": "oracle",
+                "pattern": "\\bFROM\\s+DUAL\\b",
+                "message": "DUAL is Oracle-only",
+            },
+        },
+        "types": {
+            "datetime2": {
+                "dialect": "mssql",
+                "pattern": "\\bdatetime2\\b",
+                "message": "datetime2 is MSSQL-only",
+            },
+        },
+        "schemas": {
+            "sys_tables": {
+                "dialect": "mssql",
+                "pattern": "\\bsys\\.tables\\b",
+                "message": "sys.tables is MSSQL-only",
+            },
+        },
+    }
+    alien_path = tmp_path / "alien_dialect_ase15.5.json"
+    alien_path.write_text(json.dumps(alien), encoding="utf-8")
+    return alien_path
+
+
+def _make_patterns(
+    tmp_path: Path,
+    *,
+    syntax: list[str] | None = None,
+    alien_path: Path | None = None,
+) -> SqlPatternDB:
     patterns = {
         "product": "ase15.5",
         "functions": {
             "convert": 42,
             "getdate": 30,
             "substring": 12,
+            "datediff": 5,
         },
         "function_examples": {
             "convert": ["SELECT convert(varchar, getdate())"],
@@ -38,15 +96,16 @@ def _make_patterns(tmp_path: Path, *, syntax: list[str] | None = None) -> SqlPat
     if syntax is not None:
         syntax_path = tmp_path / "syntax_patterns_ase15.5.json"
         syntax_path.write_text(json.dumps({"functions": syntax}), encoding="utf-8")
-        return SqlPatternDB(sql_path, syntax_path=syntax_path)
+        return SqlPatternDB(sql_path, syntax_path=syntax_path, alien_path=alien_path)
 
-    return SqlPatternDB(sql_path)
+    return SqlPatternDB(sql_path, alien_path=alien_path)
 
 
 def test_empty_code_is_valid(tmp_path: Path) -> None:
     db = _make_patterns(tmp_path)
     result = db.validate_code("  ")
     assert result["valid"]
+    assert result["errors"] == []
     assert result["warnings"] == []
 
 
@@ -54,14 +113,17 @@ def test_known_function_is_valid(tmp_path: Path) -> None:
     db = _make_patterns(tmp_path)
     result = db.validate_code("SELECT convert(varchar, getdate())")
     assert result["valid"]
+    assert result["errors"] == []
 
 
-def test_unknown_function_warns(tmp_path: Path) -> None:
+def test_unknown_function_warns_but_stays_valid(tmp_path: Path) -> None:
     db = _make_patterns(tmp_path)
     result = db.validate_code("SELECT my_unknown_func(x)")
     warnings = [w["function"] for w in result["warnings"] if w["type"] == "unknown_function"]
     assert "my_unknown_func" in warnings
-    assert not result["valid"]
+    # Unknown functions are soft warnings only; they may be user-defined procs.
+    assert result["valid"]
+    assert result["errors"] == []
 
 
 def test_data_types_not_flagged_as_functions(tmp_path: Path) -> None:
@@ -114,3 +176,82 @@ def test_parse_error_graceful(tmp_path: Path) -> None:
     with patch("lib.sql_validator.sqlparse.parse", side_effect=ValueError("boom")):
         result = db.validate_code("SELECT 1")
     assert any(w["type"] == "parse_error" for w in result["warnings"])
+
+
+# -- Alien-dialect (hard error) tests ------------------------------------
+
+
+def test_alien_mssql_function_error(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path, alien_path=_make_alien_dialect(tmp_path))
+    result = db.validate_code("SELECT TRY_CAST(x AS int) FROM t")
+    errors = [e for e in result["errors"] if e["type"] == "alien_dialect"]
+    assert any(e["construct"] == "try_cast" and e["dialect"] == "mssql" for e in errors)
+    assert not result["valid"]
+
+
+def test_alien_merge_statement_error(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path, alien_path=_make_alien_dialect(tmp_path))
+    result = db.validate_code(
+        "MERGE INTO t USING s ON t.id = s.id WHEN MATCHED THEN UPDATE SET t.x = 1"
+    )
+    errors = [e for e in result["errors"] if e["type"] == "alien_dialect"]
+    assert any(e["construct"] == "merge" for e in errors)
+    assert not result["valid"]
+
+
+def test_alien_offset_fetch_error(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path, alien_path=_make_alien_dialect(tmp_path))
+    result = db.validate_code("SELECT * FROM t ORDER BY id OFFSET 10 ROWS FETCH NEXT 5 ROWS ONLY")
+    errors = [e for e in result["errors"] if e["type"] == "alien_dialect"]
+    assert any(e["construct"] == "offset_fetch" for e in errors)
+    assert not result["valid"]
+
+
+def test_alien_top_parens_error(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path, alien_path=_make_alien_dialect(tmp_path))
+    result = db.validate_code("SELECT TOP (10) * FROM t")
+    errors = [e for e in result["errors"] if e["type"] == "alien_dialect"]
+    assert any(e["construct"] == "top_parens" for e in errors)
+    assert not result["valid"]
+
+
+def test_alien_oracle_dual_error(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path, alien_path=_make_alien_dialect(tmp_path))
+    result = db.validate_code("SELECT SYSDATE FROM DUAL")
+    errors = [e for e in result["errors"] if e["type"] == "alien_dialect"]
+    constructs = {e["construct"] for e in errors}
+    assert "dual_table" in constructs
+    assert not result["valid"]
+
+
+def test_alien_type_error(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path, alien_path=_make_alien_dialect(tmp_path))
+    result = db.validate_code("CREATE TABLE t (x datetime2)")
+    errors = [e for e in result["errors"] if e["type"] == "alien_dialect"]
+    assert any(e["construct"] == "datetime2" for e in errors)
+    assert not result["valid"]
+
+
+def test_alien_schema_error(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path, alien_path=_make_alien_dialect(tmp_path))
+    result = db.validate_code("SELECT * FROM sys.tables")
+    errors = [e for e in result["errors"] if e["type"] == "alien_dialect"]
+    assert any(e["construct"] == "sys_tables" for e in errors)
+    assert not result["valid"]
+
+
+def test_user_defined_function_is_warning_not_error(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path, alien_path=_make_alien_dialect(tmp_path))
+    result = db.validate_code("SELECT dbo.my_cleanup_proc()")
+    assert result["valid"]
+    assert result["errors"] == []
+    warnings = [w["function"] for w in result["warnings"] if w["type"] == "unknown_function"]
+    assert "my_cleanup_proc" in warnings
+
+
+def test_did_you_mean_suggestion(tmp_path: Path) -> None:
+    db = _make_patterns(tmp_path)
+    result = db.validate_code("SELECT datedif(c1, c2)")
+    warnings = [w for w in result["warnings"] if w["type"] == "unknown_function"]
+    assert warnings
+    assert warnings[0].get("did_you_mean") == "datediff"

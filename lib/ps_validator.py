@@ -58,7 +58,8 @@ class PsPatternDB(BasePatternDB):
         # DW methods from syntax reference (dwref Chapter 8)
         self.syntax_dw_methods = {m.lower() for m in data.get("dw_methods", [])}
 
-    def validate_code(self, code: str, product: str = "pb12.5") -> dict[str, Any]:
+    def validate_code(self, code: str, product: str | None = None) -> dict[str, Any]:
+        product = product or "pb12.5"
         result: dict[str, Any] = {
             "code": code,
             "product": product,

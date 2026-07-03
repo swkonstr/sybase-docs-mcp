@@ -60,11 +60,15 @@ python -m scripts.setup
 При генерации или правке ASE SQL / PowerScript (PB):
 1. Напиши код
 2. Запусти validate_code(code="<код>", product="ase15.5") через MCP sybase-docs (или product="pb12.5" для PowerScript)
-3. Для каждого warning:
+3. Для каждого error (жёсткая ошибка — валидность сломана):
+   - alien_dialect → код содержит конструкцию из другого диалекта (MSSQL/Oracle/PostgreSQL/MySQL); замени на ASE-эквивалент
+4. Для каждого warning (мягкое предупреждение — может быть ложным):
    - unknown_function → search_docs(<имя>, product=<продукт>) — действительно ли её нет в документации?
-   - info (missing_go, quoted_identifier, multi_row_values, missing_sqlca_check) — поясни в ответе
-4. Исправь замечания, повтори с шага 2
-5. Когда validate_code не выдаёт ошибок — фиксируй изменения
+   - did_you_mean → проверь опечатку
+   - multi_row_values — INSERT...VALUES с несколькими строками требует ASE 15.7+
+5. Для info (missing_go, quoted_identifier, missing_sqlca_check) — поясни в ответе, если релевантно
+6. Исправь замечания, повтори с шага 2
+7. Когда validate_code не выдаёт errors — фиксируй изменения (warnings не блокируют валидность)
 ```
 
 После этого агент будет проверять код в каждом цикле «написал → проверил → исправил» без дополнительных напоминаний.
@@ -76,7 +80,7 @@ python -m scripts.setup
 - `read_context(chunk_id, before?, after?)` — прочитать N чанков до и после указанного для контекста
 - `list_docs_tool(product?)` — список документов в индексе (doc_id, кол-во чанков, page range)
 - `list_products_tool()` — список продуктов в индексе
-- `validate_code(code, product?)` — проверка кода на соответствие задокументированным паттернам. Для ASE 15.5 — sqlparse AST (неизвестные функции, multi-row VALUES, quoted identifiers, missing GO). Для PB 12.5 — PowerScript regex + embedded SQL → SqlPatternDB (SQLCA.SQLCode, bind vars, DW methods)
+- `validate_code(code, product?)` — проверка кода на соответствие задокументированным паттернам. Для ASE 15.5 — sqlparse AST + чёрный список чужеродных диалектов (MSSQL/Oracle/PostgreSQL/MySQL): hard errors ломают `valid`, soft warnings (неизвестные функции) — нет. Для PB 12.5 — PowerScript regex + embedded SQL → SqlPatternDB (SQLCA.SQLCode, bind vars, DW methods)
 
 Подробная документация для разработчика: [DEVELOPER.md](DEVELOPER.md)
 
@@ -129,7 +133,7 @@ python -m scripts.setup
 
 ### Паттерны валидатора
 
-Валидатор (SqlPatternDB / PsPatternDB) — двухслойная база:
+Валидатор (SqlPatternDB / PsPatternDB) — трёхслойная база:
 
 <!-- BEGIN PATTERNS_INVENTORY -->
 
@@ -153,6 +157,14 @@ python -m scripts.setup
 - **180 DW constants** (Left!, Right!, Primary!, Delete!, NewModified!, StyleRaised!, Excel!, Text!, …)
 - **35 PS statements** (Assignment, CALL, CHOOSE CASE, CONTINUE, CREATE, DESTROY, DO...LOOP, FOR...NEXT, IF...THEN, TRY...CATCH...FINALLY, COMMIT, CONNECT, DECLARE Cursor, SELECT, INSERT, UPDATE, …)
 
-Функция считается известной, если найдена хотя бы в одном слое.
+**Слой 3: чёрный список чужеродных диалектов** (`docs/alien_dialect_ase15.5.json`):
+
+- ~95 правил, покрывающих MSSQL, Oracle, PostgreSQL и MySQL конструкции, отсутствующие в ASE 15.5
+- Функции: `TRY_CAST`, `IIF`, `STRING_AGG`, `ROW_NUMBER`, `NVL`, `TO_DATE`, `GROUP_CONCAT`, …
+- Синтаксис: `MERGE`, `OFFSET ... FETCH`, `OUTPUT ... INTO`, `CROSS APPLY`, `PIVOT`, `FOR JSON`, `LIMIT ... OFFSET`, `RETURNING`, `AUTO_INCREMENT`, …
+- Типы: `datetime2`, `datetimeoffset`, `varchar(max)`, `xml`, …
+- Каталоги: `sys.tables`, `sys.columns`, `sys.objects`, …
+
+Попадание в этот слой даёт hard `error` и делает `valid: false`. Неизвестные, но не чужеродные функции остаются soft `warning` (возможно, пользовательские proc'и).
 
 <!-- END PATTERNS_INVENTORY -->
