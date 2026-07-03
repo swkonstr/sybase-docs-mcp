@@ -144,17 +144,6 @@
       "pages": 280
     },
     {
-      "file": "source/pdf/pb12.5/dwprgug.pdf",
-      "product": "pb12.5",
-      "title": "dwprgug",
-      "doc_id": "dwprgug",
-      "export_output": "docs/export/pb12.5/dwprgug.md",
-      "export_engine": "docling_v2",
-      "export_diagnostics_report": null,
-      "export_updated_at": "2026-06-15T03:20:09.158996+00:00",
-      "pages": 240
-    },
-    {
       "file": "source/pdf/pb12.5/dwref.pdf",
       "product": "pb12.5",
       "title": "dwref",

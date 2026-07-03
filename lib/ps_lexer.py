@@ -8,6 +8,20 @@ from __future__ import annotations
 
 import re
 
+# Function/subroutine declaration: public function <ret> <name>(
+# or: public subroutine <name>(
+_DECL_RE = re.compile(
+    r"\b(?:public|private|protected|global|local)\s+"
+    r"(?:function\s+\w+\s+|subroutine\s+)"
+    r"(\w+)\s*\(",
+    re.IGNORECASE,
+)
+# Event declaration: event <name>(
+_EVENT_DECL_RE = re.compile(
+    r"\bevent\s+(\w+)\s*\(",
+    re.IGNORECASE,
+)
+
 # Placeholder для удалённых строковых литералов.
 # Не пустая строка, чтобы не ломать последующий regex (например, вызовы функций).
 _STRING_PLACEHOLDER = '""'
@@ -67,3 +81,18 @@ def strip_all(code: str) -> str:
     воспринималось как комментарий), затем комментарии.
     """
     return strip_comments(strip_strings(code))
+
+
+def extract_declaration_names(code: str) -> set[str]:
+    """Return declared function/subroutine/event names.
+
+    Expects *code* with comments and strings already removed (e.g. from
+    ``strip_all``) so that declarations inside comments/strings are not
+    mistaken for real definitions.
+    """
+    names: set[str] = set()
+    for match in _DECL_RE.finditer(code):
+        names.add(match.group(1).lower())
+    for match in _EVENT_DECL_RE.finditer(code):
+        names.add(match.group(1).lower())
+    return names

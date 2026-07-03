@@ -72,3 +72,21 @@ def test_missing_sqlca_check(tmp_path) -> None:
     result = db.validate_code(code, product="pb12.5")
     info_types = [i["type"] for i in result["info"]]
     assert "missing_sqlca_check" in info_types
+
+
+def test_user_defined_declaration_not_flagged(tmp_path) -> None:
+    db = _make_db(tmp_path)
+    code = (
+        "public function integer my_uf_calc()\n"
+        "return 1\n"
+        "end function\n"
+        "\n"
+        "event ue_clicked()\n"
+        "my_uf_calc()\n"
+        "OtherUnknownFunc()"
+    )
+    result = db.validate_code(code, product="pb12.5")
+    warnings = [w["function"] for w in result["warnings"] if w["type"] == "unknown_function"]
+    assert "my_uf_calc" not in warnings
+    assert "ue_clicked" not in warnings
+    assert "otherunknownfunc" in warnings

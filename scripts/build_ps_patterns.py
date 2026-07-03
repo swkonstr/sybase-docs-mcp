@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from lib.pattern_constants import PS_KEYWORDS as _PS_KEYWORDS
+from lib.ps_lexer import extract_declaration_names, strip_all
 
 ROOT = Path(__file__).resolve().parent.parent
 CHUNKS_FILE = ROOT / "docs" / "chunks" / "chunks.jsonl"
@@ -35,18 +36,18 @@ def _output_path(product: str) -> Path:
 
 
 def extract_ps_functions(code: str) -> list[str]:
-    from lib.ps_lexer import strip_all
     code = strip_all(code)
+    decl_names = extract_declaration_names(code)
     functions: list[str] = []
     for match in re.finditer(r"([A-Za-z_]\w+)\s*\(", code):
         name = match.group(1).lower()
-        if name not in _PS_KEYWORDS:
-            functions.append(name)
+        if name in _PS_KEYWORDS or name in decl_names:
+            continue
+        functions.append(name)
     return functions
 
 
 def extract_statement_type(code: str) -> str | None:
-    from lib.ps_lexer import strip_all
     code = strip_all(code)
     first = code.strip().split()[0].lower() if code.strip() else ""
     if first in _PS_STATEMENT_STARTERS:
@@ -55,13 +56,11 @@ def extract_statement_type(code: str) -> str | None:
 
 
 def extract_object_refs(code: str) -> list[str]:
-    from lib.ps_lexer import strip_all
     code = strip_all(code)
     return re.findall(r"\b(SQLCA|SQLDA|SQLSA)\b", code, re.IGNORECASE)
 
 
 def extract_dw_methods(code: str) -> list[str]:
-    from lib.ps_lexer import strip_all
     code = strip_all(code)
     return [m.lower() for m in re.findall(r"\.(\w+)\s*\(", code)]
 

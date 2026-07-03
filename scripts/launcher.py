@@ -332,6 +332,7 @@ def advanced_menu() -> None:
         print("  [7] Test MCP server           (ping server tools)")
         print("  [8] Lint + tests             (ruff check + pytest)")
         print("  [9] Clear storage           (delete export/chunks/index)")
+        print("  [H] Health check            (index, patterns, server, manifest)")
         print("  [P] Prune build deps        (remove docling/torch, keep runtime)")
         print("  [C] Build code patterns     (extract from documentation code blocks)")
         print()
@@ -340,7 +341,7 @@ def advanced_menu() -> None:
 
         choice = _getch_key(
             "  Select",
-            ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "p", "c"),
+            ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "h", "p", "c"),
         )
 
         if choice == "0":
@@ -363,6 +364,8 @@ def advanced_menu() -> None:
             _lint_and_test()
         elif choice == "9":
             _clear_storage()
+        elif choice == "h":
+            _health_check()
         elif choice == "p":
             _prune_venv()
         elif choice == "c":
@@ -500,6 +503,14 @@ def _lint_and_test() -> None:
         print("\n  Tests FAILED (see above)")
     else:
         print("\n  Tests passed")
+
+
+def _health_check() -> None:
+    _print_header()
+    print("\n  -- Health Check --\n")
+    python = str(VENV_PYTHON)
+    _run_cmd([python, "-m", "scripts.health_check"], "health_check")
+    print("\n  Health check finished.")
 
 
 def _clear_storage() -> None:

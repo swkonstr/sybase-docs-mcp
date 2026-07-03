@@ -206,3 +206,17 @@ Multi-parser architecture: SQL (ASE 15.5, sqlparse) and PowerScript (PB 12.5, re
 - `validation/eval_cases_{product}.json`: per-product retrieval cases (29 ASE + 26 PB = 55)
 - `validation/eval_report_baseline_{product}.json`: per-product saved baseline (regenerate after rebuild)
 - `manifest.json`: 20 documents with `pages`, `file` (incl. product subdir)
+
+## Audit & quick fixes (2026-07-03)
+- Added `syntax_patterns_path(product)` helper in `lib/paths.py`; validators now use it.
+- Cached ASE `SqlPatternDB` in `lib/ps_validator.py` to avoid reloading JSON on every embedded-SQL validation.
+- Moved repeated `strip_all` imports to top-level in `scripts/build_ps_patterns.py`.
+- Refactored `scripts/build_index.py` to use `executemany` and added manifest/index consistency warnings.
+- Synced `manifest.json` with the actual index (removed `dwprgug` doc that has no chunks).
+- Added `.gitignore` entry for `*.egg-info/`.
+- Added `tests/test_sql_validator.py` (10 tests).
+- Introduced `lib/pattern_db.py` (`BasePatternDB`) and `lib/sql_parser_utils.py`; moved `SqlPatternDB`/`PsPatternDB` to shared base and deduplicated SQL function extraction.
+- Added `tests/test_mcp_server.py` tests for `validate_code` dispatch (ASE, PB, missing patterns).
+- Added `scripts/health_check.py` (runtime index/patterns/server/manifest checks) and `[H]` launcher menu item.
+- Added `lib/ps_lexer.py:extract_declaration_names()` and used it in both `lib/ps_validator.py` and `scripts/build_ps_patterns.py` to filter out user-defined function/subroutine/event declarations.
+- Lint: clean; tests: 37/37 pass.

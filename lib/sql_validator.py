@@ -1,64 +1,38 @@
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from typing import Any
 
 import sqlparse
-from sqlparse.sql import Function
-from sqlparse.tokens import Punctuation
 
-from lib.paths import sql_patterns_path
+from lib.paths import sql_patterns_path, syntax_patterns_path
 from lib.pattern_constants import NOT_FUNCTIONS as _NOT_FUNCTIONS
+from lib.pattern_db import BasePatternDB
+from lib.sql_parser_utils import extract_functions
 
 
-class SqlPatternDB:
-    """Pattern database extracted from Sybase documentation.
+class SqlPatternDB(BasePatternDB):
+    """ASE SQL pattern database extracted from Sybase documentation.
 
     Two-layer function lookup:
       1. Code patterns (functions seen in documentation code examples).
       2. Syntax patterns (functions documented in Syntax reference sections).
     """
 
-    def __init__(self, patterns_path: Path | None = None, product: str = "ase15.5",
-                 syntax_patterns_path: Path | None = None):
-        self.functions: dict[str, int] = {}
-        self.function_examples: dict[str, list[str]] = {}
-        self.statement_types: dict[str, int] = {}
-        self.anti_patterns: list[dict] = []
-        self.product: str = product
-        self.syntax_functions: set[str] = set()
+    def __init__(
+        self,
+        patterns_path: Path | None = None,
+        product: str = "ase15.5",
+        syntax_path: Path | None = None,
+    ):
+        super().__init__(patterns_path, product, syntax_path)
 
-        if patterns_path is not None:
-            self.load(patterns_path)
-        else:
-            prod_path = sql_patterns_path(product)
-            if prod_path.exists():
-                self.load(prod_path)
+    def _default_patterns_path(self, product: str) -> Path:
+        return sql_patterns_path(product)
 
-        if syntax_patterns_path is not None:
-            self.load_syntax(syntax_patterns_path)
-        else:
-            # Try default syntax patterns path
-            sp = Path(__file__).parent.parent / "docs" / f"syntax_patterns_{product}.json"
-            if sp.exists():
-                self.load_syntax(sp)
-
-    def load(self, patterns_path: Path) -> None:
-        data = json.loads(patterns_path.read_text(encoding="utf-8"))
-        self.functions = data.get("functions", {})
-        self.function_examples = data.get("function_examples", {})
-        self.statement_types = data.get("statement_types", {})
-        self.anti_patterns = data.get("anti_patterns", [])
-        self.product = data.get("product", self.product)
-
-    def load_syntax(self, syntax_path: Path) -> None:
-        if not syntax_path.exists():
-            return
-        data = json.loads(syntax_path.read_text(encoding="utf-8"))
-        # Normalize to lowercase (validator uses lowercase lookup)
-        self.syntax_functions = {f.lower() for f in data.get("functions", [])}
+    def _default_syntax_path(self, product: str) -> Path:
+        return syntax_patterns_path(product)
 
     def validate_code(self, code: str, product: str = "ase15.5") -> dict[str, Any]:
         result: dict[str, Any] = {
@@ -91,7 +65,7 @@ class SqlPatternDB:
         return result
 
     def _check_statement(self, stmt: sqlparse.sql.Statement, result: dict) -> None:
-        functions = self._find_functions(stmt)
+        functions = set(extract_functions(str(stmt)))
         for func in sorted(functions):
             if func in _NOT_FUNCTIONS:
                 continue
@@ -129,26 +103,6 @@ class SqlPatternDB:
                         "not found in documentation examples"
                     ),
                 })
-
-    def _find_functions(self, stmt: sqlparse.sql.Statement) -> set[str]:
-        functions: set[str] = set()
-        self._walk_for_functions(stmt, functions)
-        return functions
-
-    def _walk_for_functions(self, node, functions: set[str]) -> None:
-        if isinstance(node, Function):
-            name = self._get_function_name(node)
-            if name:
-                functions.add(name)
-        if hasattr(node, "tokens"):
-            for child in node.tokens:
-                self._walk_for_functions(child, functions)
-
-    def _get_function_name(self, func_token: Function) -> str | None:
-        for tok in func_token.flatten():
-            if not tok.is_whitespace and tok.ttype is not Punctuation:
-                return str(tok).lower()
-        return None
 
     def _check_raw_code(self, code: str, result: dict) -> None:
         self._check_multi_row_values(code, result)

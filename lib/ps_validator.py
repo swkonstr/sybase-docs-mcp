@@ -1,16 +1,29 @@
 """PowerScript pattern validator with embedded SQL support."""
 from __future__ import annotations
 
-import json
+import functools
 import re
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from lib.paths import ps_patterns_path
+from lib.paths import ps_patterns_path, syntax_patterns_path
 from lib.pattern_constants import PS_KEYWORDS as _PS_KEYWORDS
+from lib.pattern_db import BasePatternDB
+from lib.ps_lexer import extract_declaration_names, strip_all
+
+if TYPE_CHECKING:
+    from lib.sql_validator import SqlPatternDB
 
 
-class PsPatternDB:
+@functools.lru_cache(maxsize=1)
+def _get_ase_sql_db() -> "SqlPatternDB":
+    """Singleton ASE pattern DB used for embedded-SQL validation."""
+    from lib.sql_validator import SqlPatternDB
+
+    return SqlPatternDB(product="ase15.5")
+
+
+class PsPatternDB(BasePatternDB):
     """PowerScript pattern database.
 
     Two-layer function lookup:
@@ -18,50 +31,30 @@ class PsPatternDB:
       2. Syntax patterns (functions documented in Syntax reference sections).
     """
 
-    def __init__(self, patterns_path: Path | None = None, product: str = "pb12.5",
-                 syntax_patterns_path: Path | None = None):
-        self.functions: dict[str, int] = {}
-        self.function_examples: dict[str, list[str]] = {}
-        self.statement_types: dict[str, int] = {}
+    def __init__(
+        self,
+        patterns_path: Path | None = None,
+        product: str = "pb12.5",
+        syntax_path: Path | None = None,
+    ):
         self.object_references: dict[str, int] = {}
         self.dw_methods: dict[str, int] = {}
         self.embedded_sql_patterns: dict[str, Any] = {}
-        self.anti_patterns: list[dict] = []
-        self.product: str = product
-        self.syntax_functions: set[str] = set()
         self.syntax_dw_methods: set[str] = set()
+        super().__init__(patterns_path, product, syntax_path)
 
-        if patterns_path is not None:
-            self.load(patterns_path)
-        else:
-            prod_path = ps_patterns_path(product)
-            if prod_path.exists():
-                self.load(prod_path)
+    def _default_patterns_path(self, product: str) -> Path:
+        return ps_patterns_path(product)
 
-        if syntax_patterns_path is not None:
-            self.load_syntax(syntax_patterns_path)
-        else:
-            sp = Path(__file__).parent.parent / "docs" / f"syntax_patterns_{product}.json"
-            if sp.exists():
-                self.load_syntax(sp)
+    def _default_syntax_path(self, product: str) -> Path:
+        return syntax_patterns_path(product)
 
-    def load(self, patterns_path: Path) -> None:
-        data = json.loads(patterns_path.read_text(encoding="utf-8"))
-        self.functions = data.get("functions", {})
-        self.function_examples = data.get("function_examples", {})
-        self.statement_types = data.get("statement_types", {})
+    def _load_extra(self, data: dict[str, Any]) -> None:
         self.object_references = data.get("object_references", {})
         self.dw_methods = data.get("dw_methods", {})
         self.embedded_sql_patterns = data.get("embedded_sql_patterns", {})
-        self.anti_patterns = data.get("anti_patterns", [])
-        self.product = data.get("product", self.product)
 
-    def load_syntax(self, syntax_path: Path) -> None:
-        if not syntax_path.exists():
-            return
-        data = json.loads(syntax_path.read_text(encoding="utf-8"))
-        # Normalize to lowercase (validator uses lowercase lookup)
-        self.syntax_functions = {f.lower() for f in data.get("functions", [])}
+    def _load_syntax_extra(self, data: dict[str, Any]) -> None:
         # DW methods from syntax reference (dwref Chapter 8)
         self.syntax_dw_methods = {m.lower() for m in data.get("dw_methods", [])}
 
@@ -76,8 +69,6 @@ class PsPatternDB:
         if not code.strip():
             return result
 
-        # Strip comments and string literals before validation
-        from lib.ps_lexer import strip_all
         cleaned = strip_all(code)
 
         self._validate_ps(cleaned, result)
@@ -102,35 +93,8 @@ class PsPatternDB:
 
     _FUNCTION_RE = re.compile(r"(?<![\w.])([A-Za-z_]\w+)\s*\(")
 
-    # Function/subroutine declaration: public function <ret> <name>(
-    # or: public subroutine <name>(
-    _DECL_RE = re.compile(
-        r"\b(?:public|private|protected|global|local)\s+"
-        r"(?:function\s+\w+\s+|subroutine\s+)"
-        r"(\w+)\s*\(",
-        re.IGNORECASE,
-    )
-    # Event declaration: event <name>(  (not event post/trigger <name>)
-    _EVENT_DECL_RE = re.compile(
-        r"\bevent\s+(\w+)\s*\(",
-        re.IGNORECASE,
-    )
-
-    def _extract_decl_names(self, code: str) -> set[str]:
-        """Extract function/subroutine/event declaration names.
-
-        These are definitions, not calls — must be excluded from
-        unknown_function checks to avoid false positives.
-        """
-        names: set[str] = set()
-        for m in self._DECL_RE.finditer(code):
-            names.add(m.group(1).lower())
-        for m in self._EVENT_DECL_RE.finditer(code):
-            names.add(m.group(1).lower())
-        return names
-
     def _check_functions(self, code: str, result: dict) -> None:
-        decl_names = self._extract_decl_names(code)
+        decl_names = extract_declaration_names(code)
         for match in self._FUNCTION_RE.finditer(code):
             name = match.group(1).lower()
             if name in _PS_KEYWORDS:
@@ -165,14 +129,14 @@ class PsPatternDB:
             return
         first_word = code.strip().split()[0].lower() if code.strip() else ""
         if first_word and first_word not in _PS_KEYWORDS and first_word not in self.statement_types:
-                result["info"].append({
-                    "type": "unknown_statement",
-                    "statement": first_word,
-                    "message": (
-                        f"Statement type '{first_word}' not found "
-                        f"in {result['product']} documentation examples"
-                    ),
-                })
+            result["info"].append({
+                "type": "unknown_statement",
+                "statement": first_word,
+                "message": (
+                    f"Statement type '{first_word}' not found "
+                    f"in {result['product']} documentation examples"
+                ),
+            })
 
     _BIND_VAR_RE = re.compile(r":[A-Za-z_]\w*")
 
@@ -259,9 +223,7 @@ class PsPatternDB:
         return sqls
 
     def _validate_embedded_sqls(self, sqls: list[str], result: dict) -> None:
-        from lib.sql_validator import SqlPatternDB
-
-        sql_db = SqlPatternDB(product="ase15.5")
+        sql_db = _get_ase_sql_db()
         for snippet in sqls:
             clean = self._BIND_STRIP_RE.sub(r"\1", snippet)
             sql_result = sql_db.validate_code(clean, product="ase15.5")

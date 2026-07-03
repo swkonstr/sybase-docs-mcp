@@ -17,3 +17,7 @@ def sql_patterns_path(product: str) -> Path:
 
 def ps_patterns_path(product: str) -> Path:
     return ROOT / "docs" / f"ps_patterns_{product}.json"
+
+
+def syntax_patterns_path(product: str) -> Path:
+    return ROOT / "docs" / f"syntax_patterns_{product}.json"

@@ -5,11 +5,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-import sqlparse
-from sqlparse.sql import Function
-from sqlparse.tokens import Punctuation
-
 from lib.pattern_constants import NOT_FUNCTIONS as _NOT_FUNCTIONS
+from lib.sql_parser_utils import extract_functions, extract_statement_type
 
 # Non-function tokens falsely parsed as functions by sqlparse
 _SQL_NON_FUNCTIONS: frozenset[str] = frozenset({
@@ -52,45 +49,6 @@ CHUNKS_FILE = ROOT / "docs" / "chunks" / "chunks.jsonl"
 
 def _output_path(product: str) -> Path:
     return ROOT / "docs" / f"sql_patterns_{product}.json"
-
-
-def _get_function_name(func_token: Function) -> str | None:
-    for tok in func_token.flatten():
-        if not tok.is_whitespace and tok.ttype is not Punctuation:
-            return str(tok).lower()
-    return None
-
-
-def _walk_functions(node, functions: list[str]) -> None:
-    if isinstance(node, Function):
-        name = _get_function_name(node)
-        if name:
-            functions.append(name)
-    if hasattr(node, "tokens"):
-        for child in node.tokens:
-            _walk_functions(child, functions)
-
-
-def extract_functions(code: str) -> list[str]:
-    functions: list[str] = []
-    try:
-        parsed = sqlparse.parse(code)
-    except Exception:
-        return functions
-    for stmt in parsed:
-        _walk_functions(stmt, functions)
-    return functions
-
-
-def extract_statement_type(code: str) -> str | None:
-    try:
-        parsed = sqlparse.parse(code)
-    except Exception:
-        return None
-    if not parsed:
-        return None
-    stmt_type = parsed[0].get_type()
-    return stmt_type.lower() if stmt_type else None
 
 
 def main(product: str = "ase15.5") -> None:
