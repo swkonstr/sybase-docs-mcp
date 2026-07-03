@@ -1,0 +1,226 @@
+[
+  {
+    "id": "ase_select_simple",
+    "code": "SELECT * FROM authors",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_select_where",
+    "code": "SELECT pub_id, pub_name FROM publishers WHERE state = 'CA'",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_select_aggregate",
+    "code": "SELECT COUNT(*) FROM titles",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_convert_function",
+    "code": "SELECT CONVERT(varchar, getdate(), 102)",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_create_table",
+    "code": "CREATE TABLE employee (emp_id INT NOT NULL, name VARCHAR(50))",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_alter_table_add",
+    "code": "ALTER TABLE employee ADD salary MONEY DEFAULT 0",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_unknown_function",
+    "code": "SELECT my_unknown_func(col1) FROM t",
+    "product": "ase15.5",
+    "expected_valid": false,
+    "expected_warnings": ["unknown_function"],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_multi_row_values",
+    "code": "INSERT INTO t (id, name) VALUES (1, 'a'), (2, 'b'), (3, 'c')",
+    "product": "ase15.5",
+    "expected_valid": false,
+    "expected_warnings": ["multi_row_values"],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_quoted_identifier",
+    "code": "SELECT * FROM \"my table\" WHERE \"col\" = 1",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": ["quoted_identifier"]
+  },
+  {
+    "id": "ase_select_from_subquery",
+    "code": "SELECT a.pub_id, a.total FROM (SELECT pub_id, COUNT(*) AS total FROM titles GROUP BY pub_id) a WHERE a.total > 10",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_sp_help",
+    "code": "EXEC sp_help publishers",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_update_where",
+    "code": "UPDATE titles SET price = price * 1.1 WHERE pub_id = '0736'",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_delete_where",
+    "code": "DELETE FROM salesdetail WHERE qty = 0",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ps_messagebox_known",
+    "code": "MessageBox('Information', 'Process complete')",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ps_bind_variable",
+    "code": "SELECT emp_id, emp_name INTO :ls_id, :ls_name FROM employee WHERE emp_id = :emp_id;",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": ["bind_variable"]
+  },
+  {
+    "id": "ps_retrieve_datawindow",
+    "code": "dw_1.Retrieve( )",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": ["dw_method"]
+  },
+  {
+    "id": "ps_update_datawindow",
+    "code": "dw_1.Update( )",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": ["dw_method"]
+  },
+  {
+    "id": "ps_sqlca_reference",
+    "code": "SQLCA.DBMS = 'MSS Microsoft SQL Server'",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": ["object_reference"]
+  },
+  {
+    "id": "ps_for_loop",
+    "code": "FOR i = 1 TO 10\n    MessageBox('Count', String(i))\nNEXT",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ps_missing_sqlca_check",
+    "code": "INSERT INTO t VALUES (1);",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": ["missing_sqlca_check"]
+  },
+  {
+    "id": "ps_embedded_sql_unknown_func",
+    "code": "SELECT my_bogus_func(col1) INTO :ls_val FROM t;",
+    "product": "pb12.5",
+    "expected_valid": false,
+    "expected_warnings": ["unknown_function"],
+    "expected_info_types": ["bind_variable"]
+  },
+  {
+    "id": "ps_unknown_function",
+    "code": "MyTotallyMadeUpFunction(42)",
+    "product": "pb12.5",
+    "expected_valid": false,
+    "expected_warnings": ["unknown_function"],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_empty_string",
+    "code": "",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ps_empty_string",
+    "code": "",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ase_join_inner",
+    "code": "SELECT t.title, p.pub_name FROM titles t INNER JOIN publishers p ON t.pub_id = p.pub_id",
+    "product": "ase15.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ps_func_declaration",
+    "code": "public function integer uf_check_phone (ref string as_phone);\nstring ls_err\nls_err = trim(as_phone)\nMessageBox('Info', ls_err)\nreturn 1\nend function",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  },
+  {
+    "id": "ps_subroutine_declaration",
+    "code": "public subroutine uf_init (ref datawindow adw);\nadw.SetTransObject(SQLCA)\nadw.Retrieve()\nend subroutine",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": ["dw_method"]
+  },
+  {
+    "id": "ps_access_modifier_not_statement",
+    "code": "private function string of_get_name ();\nreturn 'test'\nend function",
+    "product": "pb12.5",
+    "expected_valid": true,
+    "expected_warnings": [],
+    "expected_info_types": []
+  }
+]

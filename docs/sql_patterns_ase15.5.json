@@ -1,0 +1,424 @@
+{
+  "product": "ase15.5",
+  "functions": {
+    "sum": 67,
+    "convert": 60,
+    "avg": 55,
+    "count": 41,
+    "object_id": 26,
+    "getdate": 22,
+    "textptr": 18,
+    "db_id": 17,
+    "object_name": 15,
+    "xmltable": 14,
+    "substring": 12,
+    "isnull": 11,
+    "max": 11,
+    "datename": 10,
+    "datepart": 10,
+    "reserved_pages": 10,
+    "pagesize": 9,
+    "ceiling": 8,
+    "data_pages": 8,
+    "datalength": 8,
+    "datediff": 8,
+    "db_attr": 8,
+    "db_name": 8,
+    "object_attr": 8,
+    "user_name": 8,
+    "dateadd": 7,
+    "min": 7,
+    "used_pages": 7,
+    "traceon": 7,
+    "compare": 6,
+    "floor": 6,
+    "rand": 6,
+    "right": 6,
+    "printf": 6,
+    "xmlextract": 6,
+    "replicate": 5,
+    "newid": 5,
+    "patindex": 5,
+    "str": 5,
+    "stuff": 5,
+    "char_length": 4,
+    "charindex": 4,
+    "current_bigdatetime": 4,
+    "curunreservedpgs": 4,
+    "is_quiesced": 4,
+    "partition_id": 4,
+    "soundex": 4,
+    "forget_xact": 4,
+    "role_name": 4,
+    "sizeof": 4,
+    "nullif": 3,
+    "col_length": 3,
+    "difference": 3,
+    "has_role": 3,
+    "hash": 3,
+    "index_name": 3,
+    "isdate": 3,
+    "strtobin": 3,
+    "power": 3,
+    "round": 3,
+    "sign": 3,
+    "fix_text": 3,
+    "rebuild_text": 3,
+    "listoam": 3,
+    "coalesce": 3,
+    "hextoint": 3
+  },
+  "function_examples": {
+    "convert": [
+      "select convert(double precision, x), cast ( int, y) into newtable from oldtable",
+      "select convert(char(1), 12.34) Insufficient result space for explicit conversion of NUMERIC value '12.34' to a CHAR field.",
+      "select convert(int, $4.50) -----------5"
+    ],
+    "ceiling": [
+      "ceiling (precision / log10(256)) + 1",
+      "select ceiling(123.45) 124 Example 2 Returns a value of -123: select ceiling(-123.45) -123 Example 3 Returns a value of 24.000000: select ceiling(1.2345E2) 24.000000 Example 4 Returns a value of -123.",
+      "select ceiling(123.45) 124 Example 2 Returns a value of -123: select ceiling(-123.45) -123 Example 3 Returns a value of 24.000000: select ceiling(1.2345E2) 24.000000 Example 4 Returns a value of -123."
+    ],
+    "data_pages": [
+      "select name, data_pages(db_id(), object_id(\"blurbs\"), indid) from sysindexes where name = \"tblurbs\"",
+      "select data_pages(5, 31000114)",
+      "select data_pages(5, 31000114, 0)"
+    ],
+    "db_id": [
+      "select name, data_pages(db_id(), object_id(\"blurbs\"), indid) from sysindexes where name = \"tblurbs\"",
+      "select db_id(\"sybsystemprocs\") ------4",
+      "select index_name(db_id(\"testdb\"), object_id(\"testdb...tab_apl\"),1) ------------"
+    ],
+    "object_id": [
+      "select name, data_pages(db_id(), object_id(\"blurbs\"), indid) from sysindexes where name = \"tblurbs\"",
+      "select derived_stat(\"titles\", \"titleidind\", \"space utilization\") Example 2 Selects the data page cluster ratio for index ID 2 of the titles table. Note that you can use either \"dpcr\" or \"data page clu",
+      "convert(decimal(5, 3), derived_stat(id, indid, 'lgio')) as 'lgio' from syspartitions where id = object_id('titles') go name indid sput dpcr drcr lgio --------------------------------------------------"
+    ],
+    "avg": [
+      "You can nest a vector aggregate inside a scalar aggregate. For example: select type, avg(price), avg(avg(price)) from titles group by type type ------------------------------------UNDECIDED NULL 15.23",
+      "You can nest a vector aggregate inside a scalar aggregate. For example: select type, avg(price), avg(avg(price)) from titles group by type type ------------------------------------UNDECIDED NULL 15.23",
+      "You can nest a vector aggregate inside a scalar aggregate. For example: select type, avg(price), avg(avg(price)) from titles group by type type ------------------------------------UNDECIDED NULL 15.23"
+    ],
+    "sum": [
+      "select type, sum(price), sum(advance) from titles where type like \"%cook\" group by type type ------------------------------------mod_cook 22.98 15,000.00 trad_cook 47.89 19,000.00 (2 rows affected) se",
+      "select type, sum(price), sum(advance) from titles where type like \"%cook\" group by type type ------------------------------------mod_cook 22.98 15,000.00 trad_cook 47.89 19,000.00 (2 rows affected) se",
+      "select avg(advance), sum(total_sales) from titles where type = \"business\" ------------------------ -----------6,281.25 30788"
+    ],
+    "replicate": [
+      "select replicate(\"a\", 16383) + replicate(\"B\", 4000)",
+      "select replicate(\"a\", 16383) + replicate(\"B\", 4000)",
+      "select replicate(\"abcd\", 3) ------------abcdabcdabcd"
+    ],
+    "nullif": [
+      "select title, nullif(type, \"UNDECIDED\") from titles",
+      "(x/nullif(@foo.0)0",
+      "select title, \"type\"= nullif(type, \"UNDECIDED\")"
+    ],
+    "char_length": [
+      "Description Returns the number of characters in an expression. Syntax char_length( char_expr | uchar_expr ) Parameters char_expr is a character-type column name, variable, or constant expression of ch",
+      "Description Returns the number of characters in an expression. Syntax char_length( char_expr | uchar_expr ) Parameters char_expr is a character-type column name, variable, or constant expression of ch",
+      "select char_length(ut) from unitable ------------4"
+    ],
+    "charindex": [
+      "select charindex(\"wonderful\", notes) from titles where title_id = \"TC3218\" -----------46",
+      "if charindex(\"sa_role\", show_role()) >0 begin print \"You have sa_role\" end",
+      "case when search_condition then expression [when search_condition then expression ]... [else expression ] end · case and values syntax: case expression when expression then expression [when expression"
+    ],
+    "col_length": [
+      "select x = col_length(\"titles\", \"title\") x ----80",
+      "case when search_condition then expression [when search_condition then expression ]... [else expression ] end · case and values syntax: case expression when expression then expression [when expression",
+      "select x = col_length(\"titles\", \"title\") x --------80 (1 row affected)"
+    ],
+    "compare": [
+      "compare ({ char_expression1 | uchar_expression1 }, { char_expression2 | uchar_expression2 }), [{ collation_name | collation_ID }]",
+      "1> select compare (\"aaa\",\"bbb\") 2> go ------------1 (1 row affected)",
+      "1> select compare ((\"aaa\"),(\"bbb\")) 2> go ------------1 (1 row affected)"
+    ],
+    "getdate": [
+      "select convert(char(12), getdate(), 3)",
+      "select newdate = datediff(day, pubdate, getdate()) from titles",
+      "select datename(month, getdate()) November"
+    ],
+    "isnull": [
+      "select convert(int not null isnull(col2, 5)) from table1",
+      "object_name(isnull(depid,0)), 6> spare1 7> from syskeys k1 8> where exists (select spare1 9> from syskeys k2 10> where k1.id = k2.id 11> and k1.type = k2.type 12> and k1.spare1 != k2.spare1) 13> go",
+      "select isnull(notes, \"unknown\") from titles"
+    ],
+    "count": [
+      "select count(distinct city) from authors",
+      "select type from titles group by type having count(*) > 1",
+      "select * from tab where 0 < (select count(*) from tab2 where ...)"
+    ],
+    "current_bigdatetime": [
+      "Description Syntax current_bigdatetime() Parameters None. Examples Example 1 Find the current bigdatetime: select current_bigdatetime()) ------------------------------Nov 25 1995 10:32:00.010101AM Exa",
+      "Description Syntax current_bigdatetime() Parameters None. Examples Example 1 Find the current bigdatetime: select current_bigdatetime()) ------------------------------Nov 25 1995 10:32:00.010101AM Exa",
+      "with transfer table on 4 Run this script to populate the transfer_example table with sample data: set nocount on declare @i int, @vc varchar(1024), @bdt bigdatetime select @i = 1 while @i <= 10 begin "
+    ],
+    "datename": [
+      "Description Returns the current date. Syntax current_date() Parameters None. Examples Example 1 Identifies the current date with datename : 1> select datename(month, current_date()) 2> go ------------",
+      "datename( datepart { date | time | bigtime | datetime | bigdatetime })",
+      "declare @a bigdatetime select @a = \"apr 12, 0001 00:00:00.010101\" select datename(mm, @a) ------------------------------April"
+    ],
+    "curunreservedpgs": [
+      "select (dbid), d.name, curunreservedpgs(dbid, lstart, unreservedpgs) from sysusages u, sysdevices d where u.vdevno=d.vdevno and d.status &2 = 2",
+      "select curunreservedpgs (dbid, sysusages.lstart, 0)",
+      "1> use master 2> go 1> select db_name(dbid), d.name, 2> curunreservedpgs (dbid, lstart, unreservedpgs) 3> from sysusages u, sysdevices d 4> where d.low <= u.size + vstart 5> and d.high >= u.size + vst"
+    ],
+    "datalength": [
+      "select Length = datalength(pub_name) from publishers Length -----------13 16 20",
+      "select datalength(ut) from unitable -------------8",
+      "declare @i int select @i = avg(datalength(pic)) from au_pix exec sp_estspace au_pix, 1000, null, null, 16, @i"
+    ],
+    "dateadd": [
+      "declare @a bigtime select @a = \"14:20:00.010101\" select dateadd(us, 1000000, @a) ------------------------------2:20:01.010101PM",
+      "declare @a bigdatetime select @a = \"apr 12, 0001 14:20:00 \" select dateadd(hh, 25, @a) ------------------------------Apr 13 0001   2:20PM",
+      "select newpubdate = dateadd(day, 21, pubdate) from titles"
+    ],
+    "datediff": [
+      "declare @a bigdatetime declare @b bigdatetime select @a = \"apr 1, 1999  00:00:00.000000\" select @b = \"apr 2, 1999  00:00:00.000000\" select datediff(us, @a, @b) --------------------------86400000000",
+      "select datediff(ms, convert(bigdatetime, \"4/1/1753\"), convert(bigdatetime, \"4/1/9999\")) Msg 535, Level 16, State 0: Line 2:",
+      "select newdate = datediff(day, pubdate, getdate()) from titles"
+    ],
+    "datepart": [
+      "declare @a bigdatetime select @a = \"apr 12, 0001 12:00:00.000001\" select datepart(us, @a) -----------000001",
+      "select datepart(month, getdate()) -----------11",
+      "select datepart(year, pubdate) from titles where type = \"trad_cook\" -----------1990 1985 1987"
+    ],
+    "db_attr": [
+      "select db_attr(0, \"help\") Usage: db_attr('dbname' | dbid | NULL, 'attribute') List of options in attributes table: 0 : help 1 : durability 2 : dml_logging 3 : template --------------------------------",
+      "select db_attr(0, \"help\") Usage: db_attr('dbname' | dbid | NULL, 'attribute') List of options in attributes table: 0 : help 1 : durability 2 : dml_logging 3 : template --------------------------------",
+      "select  name = convert(char(20), name), durability = convert(char(15), db_attr(name, \"durability\")), dml_logging = convert(char(15), db_attr(dbid, \"dml_logging\")), template = convert(char(15), db_attr"
+    ],
+    "db_name": [
+      "select db_name() select db_name(4) ------------------------------sybsystemprocs",
+      "select db_name() select db_name(4) ------------------------------sybsystemprocs",
+      "1> use master 2> go 1> select db_name(dbid), d.name, 2> curunreservedpgs (dbid, lstart, unreservedpgs) 3> from sysusages u, sysdevices d 4> where d.low <= u.size + vstart 5> and d.high >= u.size + vst"
+    ],
+    "object_name": [
+      "1> select * into mymsgs_rr4 partition by roundrobin 4 lock datarows 2> from master..sysmessages 2> go (7597 rows affected) 1> create clustered index mymsgs_rr4_clustind on mymsgs_rr4(error, severity) ",
+      "2> select convert(varchar(10), object_name(id)) as name 3> (select convert(varchar(20), i.name) from sysindexes i 4> where i.id = p.id and i.indid = p.indid), 5> convert(varchar(30), name) as ptnname,",
+      "select object_name (tableid), frgndbname from sysreferences where frgndbname is not null"
+    ],
+    "difference": [
+      "select difference(\"smithers\", \"smothers\") ---------4",
+      "select difference(\"smothers\", \"brothers\") ---------2",
+      "select difference(\"smithers\", \"smothers\") ---------4 (1 row affected) select difference(\"smothers\", \"brothers\") ---------2 (1 row affected)"
+    ],
+    "floor": [
+      "select floor(123) -----------123",
+      "select floor(123.45) -------123",
+      "select floor(1.2345E2) --------------------123.000000"
+    ],
+    "has_role": [
+      "create procedure sa_check as if (has_role(\"sa_role\", 0) > 0) begin print \"You are a System Administrator.\" return(1) end",
+      "select has_role(\"sso_role\", 1)",
+      "select has_role(\"oper_role\", 1)"
+    ],
+    "hash": [
+      "update atable set tamper_seal=hash(convert(varchar(30), id) + sensitive_field+@salt, 'sha1')",
+      "alter table xtable partition by hash(col1, col2, col3) 5",
+      "alter table titles partition by hash(title_id) 3 on (seg1, seg2, seg3)"
+    ],
+    "index_name": [
+      "select index_name(db_id(\"testdb\"), object_id(\"testdb...tab_apl\"),1) ------------",
+      "select index_name(NULL,object_id(\"testdb..tab_apl\"),1) --------------------------",
+      "select index_name(db_id(\"testdb\"), object_id(\"testdb..tab_apl\"),1) -----------------------------"
+    ],
+    "isdate": [
+      "select isdate('12/21/2005')",
+      "select isdate(stor_id), isdate(date) from sales ---- ---- 0 1",
+      "select isdate(stor_id), isdate(date) from sales ---- ---- 0 1"
+    ],
+    "is_quiesced": [
+      "1> select is_quiesced(4) 2> go -----------",
+      "1> quiesce database tst hold test 2> go 1> select is_quiesced(4) 2> go -----------1 (1 row affected)",
+      "1> quiesce database tst release 2> go 1> select is_quiesced(4) 2> go -----------0 (1 row affected)"
+    ],
+    "min": [
+      "select min(price) from titles where type = \"psychology\" ------------------------7.00",
+      "1> select * from mytable 2> where columnA = 3> (select min(columnB) from mytable m 4> where mytable.columnC = 10)",
+      "select min(au_lname) from authors --------------------------Bennet (1 row affected) However, you cannot average the contents of a text column: select avg(au_lname) from authors Msg 257, Level 16, Stat"
+    ],
+    "newid": [
+      "create table t (UUID varchar(32)) go insert into t values (newid()) insert into t values (newid()) go select * from t UUID --------------------------------f81d4fae7dec11d0a76500a0c91e6bf6 7cd5b7769df7",
+      "create table t (UUID varchar(32)) go insert into t values (newid()) insert into t values (newid()) go select * from t UUID --------------------------------f81d4fae7dec11d0a76500a0c91e6bf6 7cd5b7769df7",
+      "select newid(1) ------------------------------------b59462af-a55b-469d-a79f-1d6c3c1e19e3"
+    ],
+    "strtobin": [
+      "strtobin(newid()) go sp_bindefault default_guid, \"t.UUID\" go insert t (UUID_VC) values (newid()) go",
+      "select strtobin(\"723ad82fe\") go -----------------------------------0x0723ad82fe",
+      "declare @str_data varchar(30) select @str_data = \"723ad82fe\" select strtobin(@str_data) go ----------0x0723ad82fe"
+    ],
+    "object_attr": [
+      "object_attr( table_name , string ) table_name",
+      "select object_attr('sysobjects', 'help') Usage: object_attr('tabname', 'attribute') List of options in attributes table: 0 : help 1 : dml_logging 2 : dml_logging for session",
+      "select object_attr('sysobjects', 'help') Usage: object_attr('tabname', 'attribute') List of options in attributes table: 0 : help 1 : dml_logging 2 : dml_logging for session"
+    ],
+    "pagesize": [
+      "Description Returns the page size, in bytes, for the specified object. Syntax pagesize( object_name [, ]) pagesize( object_id [, db_id [, index_id ]]) Parameters object_name is the object name of the ",
+      "Description Returns the page size, in bytes, for the specified object. Syntax pagesize( object_name [, ]) pagesize( object_id [, db_id [, index_id ]]) Parameters object_name is the object name of the ",
+      "Description Returns the page size, in bytes, for the specified object. Syntax pagesize( object_name [, ]) pagesize( object_id [, db_id [, index_id ]]) Parameters object_name is the object name of the "
+    ],
+    "partition_id": [
+      "select partition_id(\"testtable\", \"testtable_ptn1\")",
+      "select partition_id(\"testtable\", \"testtable_clust_ptn1\", \"clust_index1\")",
+      "select partition_id(\"mydb.dbo.testtable\", \"testtable_clust_ptn1\", \"clust_index1\")"
+    ],
+    "patindex": [
+      "select au_id, patindex(\"%circus%\", copy) from blurbs au_id ----------- -----------486-29-1786 0 648-92-1872 0 998-72-3567 38 899-46-2035 31 672-71-3249 0 409-56-7008 0",
+      "select name from sysobjects where patindex(\"sys[a-d]%\", name) > 0 name ------------------------------sysalternates sysattributes syscharsets syscolumns syscomments sysconfigures sysconstraints syscurc",
+      "select patindex(\"%C%\", ut) from unitable -----------4"
+    ],
+    "power": [
+      "select power(2, 3) -----------8",
+      "1> select name from master..sysdevices 2> where low/power(2,24) = <vdevno>",
+      "1> select name, phyname from master..sysdevices 2> where low/power(2,24) = <virtual_disk_number> 3> go"
+    ],
+    "rand": [
+      "select rand() --------------------",
+      "select CASE convert(int, (RAND() * 3)) when 0 then \"A\" when 1 then \"B\" when 2 then \"C\" when 3 then \"D\" else \"E\" end is defined to be equivalent to the following according to the SQL standard: select C",
+      "select CASE convert(int, (RAND() * 3)) when 0 then \"A\" when 1 then \"B\" when 2 then \"C\" when 3 then \"D\" else \"E\" end is defined to be equivalent to the following according to the SQL standard: select C"
+    ],
+    "reserved_pages": [
+      "select reserved_pages(5, 31000114)",
+      "select reserved_pages(5, 31000114, 0)",
+      "select reserved_pages(5, 31000114, 1)"
+    ],
+    "used_pages": [
+      "else reserved_pages(db_id(), id, indid) 812 1044 · Query sysindexes multiple times to display results after all queries are complete: declare @data int, @dbsize int, @dataused int, @indices int, @indu",
+      "else reserved_pages(db_id(), id, indid) 812 1044 · Query sysindexes multiple times to display results after all queries are complete: declare @data int, @dbsize int, @dataused int, @indices int, @indu",
+      "declare @data int, @dbsize int, @dataused int, @indices int, @indused int select @data = sum( reserved_pages(db_id(), id, 0) ), @dataused = sum( used_pages(db_id(), id, 0) ) from sysobjects where id !"
+    ],
+    "right": [
+      "select right(\"abcde\", 3) ---cde",
+      "select right(\"abcde\", 2) --de",
+      "select right(\"abcde\", 6) -----abcde"
+    ],
+    "round": [
+      "select round(123.4545, 2) ----------123.4500 Example 2 select round(123.45, -2) ----------100.00 Example 3 select round(1.2345E2, 2) -----------------123.450000 Example 4",
+      "select round(1.2345E2, -2) -----------------100.000000",
+      "select round(55.55, -3)"
+    ],
+    "sign": [
+      "select sign(-123) ------------1",
+      "select sign(0) -----------0",
+      "select sign(123) -----------1"
+    ],
+    "soundex": [
+      "select soundex (\"smith\"), soundex (\"smythe\") ----- -----S530  S530",
+      "select soundex (\"smith\"), soundex (\"smythe\") ----- -----S530  S530",
+      "select soundex (\"smith\"), soundex (\"smythe\")"
+    ],
+    "str": [
+      "select str(1234.7, 4) ----1235",
+      "select str(-12345, 6) -------12345",
+      "select str(123.45, 5, 2) -----123.5"
+    ],
+    "stuff": [
+      "select stuff(\"abc\", 2, 3, \"xyz\") ----axyz",
+      "select stuff(\"abcdef\", 2, 3, null) go ---aef",
+      "select stuff(\"abcdef\", 2, 3, \"\") ----a ef"
+    ],
+    "substring": [
+      "select au_lname, substring(au_fname, 1, 1) from authors",
+      "select substring(upper(au_lname), 1, 3) from authors",
+      "select substring((pub_id + title_id), 1, 6) from titles"
+    ],
+    "textptr": [
+      "declare @val binary(16) select @val = textptr(copy) from blurbs where au_id = \"486-29-1786\" readtext blurbs.copy @val 1 5",
+      "select au_id, textptr(copy) from blurbs",
+      "declare @val varbinary (16) select @val = textptr (copy) from blurbs where au_id = \"648-92-1872\" readtext blurbs.copy @val 1 5 using chars"
+    ],
+    "user_name": [
+      "select user_name() ------------------------------dbo",
+      "select user_name(4) ------------------------------margaret",
+      "select distinct user_name (p.uid), b.name, p.grantor, Restricted_role=case convert (tinyint,substring (isnull (p.columns,0x1),1,1)) & 1 when 1 then \"None\" else isnull (role_name (c.number - 1), \"Syste"
+    ],
+    "xmltable": [
+      "Description Extracts data from an XML document and returns it as a SQL table. Syntax xmltable_expression ::= xmltable ( row_pattern passing xml_argument columns column_definitions options_parameter ) ",
+      "is an XPath query expression whose result is a sequence of elements from the specified document. The xmltable call returns a table with one row for each element in the sequence. columns is a non-reser",
+      "declare @doc varchar(16384) set @doc='<doc><item><id>1</id><name>Box</name></item>' +'<item><id>2</id><name>Jar</name></item></doc>' select * from xmltable('/doc/item' passing @doc columns id int path"
+    ],
+    "forget_xact": [
+      "Description Database consistency checker ( dbcc ) checks the logical and physical consistency of a database and provides statistics, planning, and repair functionality. Certain dbbc commands apply onl",
+      "dbcc forget_xact (distributedxact1)",
+      "dbcc forget_xact (\"28_u7dAc31Wc380000000000000000000000000000000001HFpfSxkDM0 00FU_00003M0000Y_:SYBBEV0A_LRM\") DBCC execution completed. If DBCC printed error messages, contact a user"
+    ],
+    "fix_text": [
+      "Description Database consistency checker ( dbcc ) checks the logical and physical consistency of a database and provides statistics, planning, and repair functionality. Certain dbbc commands apply onl",
+      "dbcc fix_text (blurbs)",
+      "dbcc checktable ( table_name | table_id [, skip_ncindex | fix_spacebits | \"check spacebits\" | bottom_up | NULL[, partition_name | partition_id ) dbcc checkverify ( dbname [, tblname [, ignore_exclusio"
+    ],
+    "rebuild_text": [
+      "Description Database consistency checker ( dbcc ) checks the logical and physical consistency of a database and provides statistics, planning, and repair functionality. Certain dbbc commands apply onl",
+      "dbcc rebuild_text (blurbs)",
+      "dbcc checktable ( table_name | table_id [, skip_ncindex | fix_spacebits | \"check spacebits\" | bottom_up | NULL[, partition_name | partition_id ) dbcc checkverify ( dbname [, tblname [, ignore_exclusio"
+    ],
+    "role_name": [
+      "select distinct user_name (p.uid), b.name, p.grantor, Restricted_role=case convert (tinyint,substring (isnull (p.columns,0x1),1,1)) & 1 when 1 then \"None\" else isnull (role_name (c.number - 1), \"Syste",
+      "and b.number = (p.protecttype + 204) and role_name (c.number - 1) is not null",
+      "1> select (c.number - 1) as role_id,role_name(c.number - 1) as role_name"
+    ],
+    "traceon": [
+      "dbcc traceon (116) execute query dbcc traceoff(116)",
+      "1> dbcc traceon(3604) 2> go (For version 15.0.2 and later, on line 1, run set switch on 3604 instead.) 1> dbcc listoam( database_name , object_ID , index_ID ) 2> go",
+      "1> dbcc traceon(3604) 2) go 1) dbcc listoam( <database_name> , <object_ID> , <index_ID> )"
+    ],
+    "listoam": [
+      "1> dbcc traceon(3604) 2> go (For version 15.0.2 and later, on line 1, run set switch on 3604 instead.) 1> dbcc listoam( database_name , object_ID , index_ID ) 2> go",
+      "1> dbcc listoam(pubs2, 104001776, 0) 2> go -----------------------------------------------Objid: 104001776 indid: 0 OAM pg cnt: 1 Entry cnt: 1 Rows: 18 Rows Per pg: 6 Used pgs: 4 Unused pgs: 4 OAM sta",
+      "1> dbcc traceon(3604) 2) go 1) dbcc listoam( <database_name> , <object_ID> , <index_ID> )"
+    ],
+    "coalesce": [
+      "case when search_condition then expression [when search_condition then expression ]... [else expression ] end · case and values syntax: case expression when expression then expression [when expression",
+      "coalesce( value1 , value2 , ..., valuen )",
+      "select stor_id, discount, \"Quantity\" = coalesce(lowqty, highqty) from discounts stor_id discount Quantity ------- ---------------------NULL 10.500000 NULL NULL 6.700000 100 NULL 10.000000 1001 8042 5."
+    ],
+    "max": [
+      "select o.id, o.name, c.colid, c.name from sysobjects o, syscolumns c where o.id < 100 and o.id = c.id and c.colid = (select max(c2.colid) from syscolumns c2 where c2.id = c.id)",
+      "select o.id, ObjectName = o.name, c.colid, ColumnName = c.name into #result from sysobjects o, syscolumns c where o.id < 100 and o.id = c.id and c.colid = (select max(c2.colid) from syscolumns c2 wher",
+      "select publishers.pub_id, max(titles.price)"
+    ],
+    "printf": [
+      "updmon 3456 #include <stdlib.h> #include <stdio.h> #include <sys/types.h> #include <sys/socket.h> #include <netinet/in.h> #include <arpa/inet.h> #include <unistd.h> #include <fcntl.h> main(argc, argv)",
+      "exit(1); } if ((portnum=atoi(argv[1])) < 1) { printf(\"Invalid udp portnum\\n\"); exit(1); } if ((sck=socket(AF_INET,SOCK_DGRAM,IPPROTO_UDP)) < 0) { printf(\"Couldn't create socket\\n\"); exit(1); } sadr.si",
+      "exit(1); } if ((portnum=atoi(argv[1])) < 1) { printf(\"Invalid udp portnum\\n\"); exit(1); } if ((sck=socket(AF_INET,SOCK_DGRAM,IPPROTO_UDP)) < 0) { printf(\"Couldn't create socket\\n\"); exit(1); } sadr.si"
+    ],
+    "sizeof": [
+      "exit(1); } if ((portnum=atoi(argv[1])) < 1) { printf(\"Invalid udp portnum\\n\"); exit(1); } if ((sck=socket(AF_INET,SOCK_DGRAM,IPPROTO_UDP)) < 0) { printf(\"Couldn't create socket\\n\"); exit(1); } sadr.si",
+      "exit(1); } if ((portnum=atoi(argv[1])) < 1) { printf(\"Invalid udp portnum\\n\"); exit(1); } if ((sck=socket(AF_INET,SOCK_DGRAM,IPPROTO_UDP)) < 0) { printf(\"Couldn't create socket\\n\"); exit(1); } sadr.si",
+      "{ CS_INT paramnum;  /* number of parameters */ CS_CHAR echo_str_buf[ECHO_BUF_LEN + 1]; /* buffer to hold input string */ CS_RETCODE result = CS_SUCCEED; CS_DATAFMT paramfmt; /* input/output param form"
+    ],
+    "xmlextract": [
+      "1> CREATE VIEW getstockvw as 2> select Symbol = xmlextract('//Stock/Symbol/text()',outxml returns varchar(5)), 3> Name = xmlextract('//Stock/Name/text()',outxml returns varchar(20)), 4> Time = xmlextr",
+      "1> CREATE VIEW getstockvw as 2> select Symbol = xmlextract('//Stock/Symbol/text()',outxml returns varchar(5)), 3> Name = xmlextract('//Stock/Name/text()',outxml returns varchar(20)), 4> Time = xmlextr",
+      "1> CREATE VIEW getstockvw as 2> select Symbol = xmlextract('//Stock/Symbol/text()',outxml returns varchar(5)), 3> Name = xmlextract('//Stock/Name/text()',outxml returns varchar(20)), 4> Time = xmlextr"
+    ],
+    "hextoint": [
+      "select hextoint(\"0x00000100FFFFF\") select hextoint(\"0x00000100\") select hextoint(\"100\")",
+      "select hextoint(\"0x00000100FFFFF\") select hextoint(\"0x00000100\") select hextoint(\"100\")",
+      "select hextoint(\"0x00000100FFFFF\") select hextoint(\"0x00000100\") select hextoint(\"100\")"
+    ]
+  },
+  "statement_types": {
+    "unknown": 3114,
+    "select": 708,
+    "create": 359,
+    "alter": 93,
+    "update": 62,
+    "insert": 56,
+    "delete": 22,
+    "drop": 17,
+    "rollback": 6,
+    "start": 3,
+    "truncate": 1,
+    "commit": 1
+  },
+  "anti_patterns": [
+    {
+      "id": "multi_row_values",
+      "severity": "warning",
+      "description": "INSERT...VALUES with multiple row constructors requires ASE 15.7+. Use separate INSERT statements for ASE 15.5 compatibility."
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+{
+  "total_cases": 28,
+  "passes": 28,
+  "pass_percent": 100.0,
+  "fails": 0,
+  "regressions": 0,
+  "cases": [
+    {
+      "id": "ase_select_simple",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_select_where",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_select_aggregate",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_convert_function",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_create_table",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_alter_table_add",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_unknown_function",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "warning_type:unknown_function",
+          "pass": true
+        }
+      ],
+      "actual_valid": false,
+      "actual_warnings": [
+        {
+          "type": "unknown_function",
+          "function": "my_unknown_func",
+          "message": "Function 'my_unknown_func' is not documented in Sybase ASE ase15.5"
+        }
+      ],
+      "actual_info": []
+    },
+    {
+      "id": "ase_multi_row_values",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "warning_type:multi_row_values",
+          "pass": true
+        }
+      ],
+      "actual_valid": false,
+      "actual_warnings": [
+        {
+          "type": "unknown_function",
+          "function": "t",
+          "message": "Function 't' is not documented in Sybase ASE ase15.5"
+        },
+        {
+          "type": "multi_row_values",
+          "function": null,
+          "message": "INSERT...VALUES with multiple row constructors requires ASE 15.7+. Use separate "
+        }
+      ],
+      "actual_info": []
+    },
+    {
+      "id": "ase_quoted_identifier",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "info_type:quoted_identifier",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": [
+        {
+          "type": "quoted_identifier",
+          "message": "Quoted identifiers detected: ['my table', 'col']. Requires SET QUOTED_IDENTIFIER"
+        }
+      ]
+    },
+    {
+      "id": "ase_select_from_subquery",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_sp_help",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_update_where",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_delete_where",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ps_messagebox_known",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": [
+        {
+          "type": "unknown_statement",
+          "message": "Statement type 'messagebox(\"\",' not found in pb12.5 documentation examples"
+        }
+      ]
+    },
+    {
+      "id": "ps_bind_variable",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "info_type:bind_variable",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": [
+        {
+          "type": "bind_variable",
+          "message": "Bind variables used: :emp_id, :ls_id, :ls_name"
+        }
+      ]
+    },
+    {
+      "id": "ps_retrieve_datawindow",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "info_type:dw_method",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": [
+        {
+          "type": "unknown_statement",
+          "message": "Statement type 'dw_1.retrieve(' not found in pb12.5 documentation examples"
+        },
+        {
+          "type": "dw_method",
+          "message": "DataWindow method 'retrieve' used"
+        }
+      ]
+    },
+    {
+      "id": "ps_update_datawindow",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "info_type:dw_method",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": [
+        {
+          "type": "unknown_statement",
+          "message": "Statement type 'dw_1.update(' not found in pb12.5 documentation examples"
+        },
+        {
+          "type": "dw_method",
+          "message": "DataWindow method 'update' used"
+        },
+        {
+          "type": "missing_sqlca_check",
+          "message": "DML statement found without SQLCA.SQLCode check. Recommended after embedded SQL."
+        }
+      ]
+    },
+    {
+      "id": "ps_sqlca_reference",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "info_type:object_reference",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": [
+        {
+          "type": "unknown_statement",
+          "message": "Statement type 'sqlca.dbms' not found in pb12.5 documentation examples"
+        },
+        {
+          "type": "object_reference",
+          "message": "Transaction object 'SQLCA' referenced"
+        }
+      ]
+    },
+    {
+      "id": "ps_for_loop",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ps_missing_sqlca_check",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "info_type:missing_sqlca_check",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": [
+        {
+          "type": "missing_sqlca_check",
+          "message": "DML statement found without SQLCA.SQLCode check. Recommended after embedded SQL."
+        }
+      ]
+    },
+    {
+      "id": "ps_embedded_sql_unknown_func",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "warning_type:unknown_function",
+          "pass": true
+        },
+        {
+          "check": "info_type:bind_variable",
+          "pass": true
+        }
+      ],
+      "actual_valid": false,
+      "actual_warnings": [
+        {
+          "type": "unknown_function",
+          "function": "my_bogus_func",
+          "message": "Function 'my_bogus_func' is not documented in pb12.5 code examples"
+        },
+        {
+          "type": "unknown_function",
+          "function": "my_bogus_func",
+          "message": "[embedded SQL] Function 'my_bogus_func' is not documented in Sybase ASE ase15.5"
+        }
+      ],
+      "actual_info": [
+        {
+          "type": "bind_variable",
+          "message": "Bind variables used: :ls_val"
+        }
+      ]
+    },
+    {
+      "id": "ps_unknown_function",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "warning_type:unknown_function",
+          "pass": true
+        }
+      ],
+      "actual_valid": false,
+      "actual_warnings": [
+        {
+          "type": "unknown_function",
+          "function": "mytotallymadeupfunction",
+          "message": "Function 'mytotallymadeupfunction' is not documented in pb12.5 code examples"
+        }
+      ],
+      "actual_info": [
+        {
+          "type": "unknown_statement",
+          "message": "Statement type 'mytotallymadeupfunction(42)' not found in pb12.5 documentation e"
+        }
+      ]
+    },
+    {
+      "id": "ase_empty_string",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ps_empty_string",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ase_join_inner",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ps_func_declaration",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    },
+    {
+      "id": "ps_subroutine_declaration",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        },
+        {
+          "check": "info_type:dw_method",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": [
+        {
+          "type": "dw_method",
+          "message": "DataWindow method 'settransobject' used"
+        },
+        {
+          "type": "dw_method",
+          "message": "DataWindow method 'retrieve' used"
+        },
+        {
+          "type": "object_reference",
+          "message": "Transaction object 'SQLCA' referenced"
+        }
+      ]
+    },
+    {
+      "id": "ps_access_modifier_not_statement",
+      "pass": true,
+      "regression": false,
+      "checks": [
+        {
+          "check": "valid",
+          "pass": true
+        }
+      ],
+      "actual_valid": true,
+      "actual_warnings": [],
+      "actual_info": []
+    }
+  ],
+  "baseline_ok": true
+}

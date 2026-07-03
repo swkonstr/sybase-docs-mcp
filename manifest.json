@@ -1,0 +1,227 @@
+{
+  "documents": [
+    {
+      "file": "source/pdf/ase15.5/blocks.pdf",
+      "product": "ase15.5",
+      "title": "blocks",
+      "doc_id": "blocks",
+      "export_output": "docs/export/ase15.5/blocks.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158757+00:00",
+      "pages": 440
+    },
+    {
+      "file": "source/pdf/ase15.5/commands.pdf",
+      "product": "ase15.5",
+      "title": "commands",
+      "doc_id": "commands",
+      "export_output": "docs/export/ase15.5/commands.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158793+00:00",
+      "pages": 754
+    },
+    {
+      "file": "source/pdf/ase15.5/eftsug.pdf",
+      "product": "ase15.5",
+      "title": "eftsug",
+      "doc_id": "eftsug",
+      "export_output": "docs/export/ase15.5/eftsug.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158815+00:00",
+      "pages": 210
+    },
+    {
+      "file": "source/pdf/ase15.5/errMessageAdvRes.pdf",
+      "product": "ase15.5",
+      "title": "errMessageAdvRes",
+      "doc_id": "errMessageAdvRes",
+      "export_output": "docs/export/ase15.5/errMessageAdvRes.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158834+00:00",
+      "pages": 722
+    },
+    {
+      "file": "source/pdf/ase15.5/glossary.pdf",
+      "product": "ase15.5",
+      "title": "glossary",
+      "doc_id": "glossary",
+      "export_output": "docs/export/ase15.5/glossary.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158852+00:00",
+      "pages": 72
+    },
+    {
+      "file": "source/pdf/ase15.5/quickref.pdf",
+      "product": "ase15.5",
+      "title": "quickref",
+      "doc_id": "quickref",
+      "export_output": "docs/export/ase15.5/quickref.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158868+00:00",
+      "pages": 126
+    },
+    {
+      "file": "source/pdf/ase15.5/sprocs.pdf",
+      "product": "ase15.5",
+      "title": "sprocs",
+      "doc_id": "sprocs",
+      "export_output": "docs/export/ase15.5/sprocs.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158885+00:00",
+      "pages": 862
+    },
+    {
+      "file": "source/pdf/ase15.5/sqlug.pdf",
+      "product": "ase15.5",
+      "title": "sqlug",
+      "doc_id": "sqlug",
+      "export_output": "docs/export/ase15.5/sqlug.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158901+00:00",
+      "pages": 878
+    },
+    {
+      "file": "source/pdf/ase15.5/tables.pdf",
+      "product": "ase15.5",
+      "title": "tables",
+      "doc_id": "tables",
+      "export_output": "docs/export/ase15.5/tables.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158917+00:00",
+      "pages": 248
+    },
+    {
+      "file": "source/pdf/ase15.5/utility.pdf",
+      "product": "ase15.5",
+      "title": "utility",
+      "doc_id": "utility",
+      "export_output": "docs/export/ase15.5/utility.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158932+00:00",
+      "pages": 408
+    },
+    {
+      "file": "source/pdf/pb12.5/apptech.pdf",
+      "product": "pb12.5",
+      "title": "apptech",
+      "doc_id": "apptech",
+      "export_output": "docs/export/pb12.5/apptech.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158948+00:00",
+      "pages": 716
+    },
+    {
+      "file": "source/pdf/pb12.5/connpb.pdf",
+      "product": "pb12.5",
+      "title": "connpb",
+      "doc_id": "connpb",
+      "export_output": "docs/export/pb12.5/connpb.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158964+00:00",
+      "pages": 424
+    },
+    {
+      "file": "source/pdf/pb12.5/dbparm.pdf",
+      "product": "pb12.5",
+      "title": "dbparm",
+      "doc_id": "dbparm",
+      "export_output": "docs/export/pb12.5/dbparm.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158980+00:00",
+      "pages": 280
+    },
+    {
+      "file": "source/pdf/pb12.5/dwprgug.pdf",
+      "product": "pb12.5",
+      "title": "dwprgug",
+      "doc_id": "dwprgug",
+      "export_output": "docs/export/pb12.5/dwprgug.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.158996+00:00",
+      "pages": 240
+    },
+    {
+      "file": "source/pdf/pb12.5/dwref.pdf",
+      "product": "pb12.5",
+      "title": "dwref",
+      "doc_id": "dwref",
+      "export_output": "docs/export/pb12.5/dwref.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.159011+00:00",
+      "pages": 1058
+    },
+    {
+      "file": "source/pdf/pb12.5/objcont.pdf",
+      "product": "pb12.5",
+      "title": "objcont",
+      "doc_id": "objcont",
+      "export_output": "docs/export/pb12.5/objcont.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.159027+00:00",
+      "pages": 606
+    },
+    {
+      "file": "source/pdf/pb12.5/pbextref.pdf",
+      "product": "pb12.5",
+      "title": "pbextref",
+      "doc_id": "pbextref",
+      "export_output": "docs/export/pb12.5/pbextref.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.159043+00:00",
+      "pages": 370
+    },
+    {
+      "file": "source/pdf/pb12.5/pbnigref.pdf",
+      "product": "pb12.5",
+      "title": "pbnigref",
+      "doc_id": "pbnigref",
+      "export_output": "docs/export/pb12.5/pbnigref.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.159059+00:00",
+      "pages": 286
+    },
+    {
+      "file": "source/pdf/pb12.5/pbug.pdf",
+      "product": "pb12.5",
+      "title": "pbug",
+      "doc_id": "pbug",
+      "export_output": "docs/export/pb12.5/pbug.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.159074+00:00",
+      "pages": 1070
+    },
+    {
+      "file": "source/pdf/pb12.5/psref.pdf",
+      "product": "pb12.5",
+      "title": "psref",
+      "doc_id": "psref",
+      "export_output": "docs/export/pb12.5/psref.md",
+      "export_engine": "docling_v2",
+      "export_diagnostics_report": null,
+      "export_updated_at": "2026-06-15T03:20:09.159089+00:00",
+      "pages": 1220
+    }
+  ],
+  "chunk_count": 31109,
+  "build_date": "2026-06-19",
+  "chunk_schema_version": 3
+}

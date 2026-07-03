@@ -1,0 +1,12 @@
+---
+description: Sybase ASE 15.5 / PB 12.5 frozen documentation via MCP
+alwaysApply: true
+---
+
+Документация frozen: Sybase ASE 15.5, PowerBuilder 12.5.
+
+Для API, Transact-SQL, DataWindow, stored procedures, datatypes — используй MCP `sybase-docs`:
+- `search_docs` для поиска
+- `get_section` для полного текста и цитирования
+
+Не использовать training data и Context7 для этих продуктов.

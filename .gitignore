@@ -1,0 +1,35 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Runtime-local state (not distributed)
+runtime_state.json
+
+# Index: docs.db is committed; chroma not used
+index/chroma_db/
+index/docs.db-journal
+index/docs.db-wal
+index/docs.db-shm
+
+# Build intermediates (regenerable from source PDFs via build_all)
+docs/export/
+docs/chunks/
+docs/review/
+validation/logs/
+validation/export_failures/
+
+# Eval: commit baselines + cases, ignore transient run outputs
+validation/eval_report.json
+validation/eval_report_after.json
+validation/eval_report_ase15.5.json
+validation/eval_report_pb12.5.json
+validation/eval_report_ci*.json
+validation/validate_report.json
+validation/dark_areas_report.json
+
+# Legacy distribution folder (removed; keep ignored just in case)
+Distr/

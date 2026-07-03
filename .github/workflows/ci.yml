@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check .
+      - name: Pytest
+        run: pytest
+      - name: Server smoke (committed index)
+        run: >
+          python -c
+          "from sybase_mcp.server import search_docs, list_products_tool;
+          assert search_docs('SELECT statement', product='ase15.5');
+          prods = list_products_tool()['products'];
+          assert 'ase15.5' in prods and 'pb12.5' in prods;
+          print('server OK')"
+      - name: Retrieval eval (ASE)
+        run: >
+          python -m scripts.eval_retrieval
+          --product ase15.5
+          --output validation/eval_report_ci_ase15.5.json
+      - name: Retrieval eval (PB)
+        run: >
+          python -m scripts.eval_retrieval
+          --product pb12.5
+          --output validation/eval_report_ci_pb12.5.json

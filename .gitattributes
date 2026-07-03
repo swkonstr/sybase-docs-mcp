@@ -1,0 +1,8 @@
+# Large binaries tracked via Git LFS (keeps .git history small)
+*.pdf filter=lfs diff=lfs merge=lfs -text
+*.db  filter=lfs diff=lfs merge=lfs -text
+
+# Other SQLite runtime files (gitignored, defensive)
+*.db-journal binary
+*.db-wal binary
+*.db-shm binary

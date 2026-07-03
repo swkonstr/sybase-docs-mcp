@@ -1,0 +1,571 @@
+{
+  "version": 3,
+  "dataset": "pb12.5",
+  "document": {
+    "title": "PowerBuilder 12.5 Documentation",
+    "product": "PowerBuilder",
+    "version": "12.5",
+    "document_id": "PB 12.5"
+  },
+  "default_top_k": 5,
+  "cases": [
+    {
+      "id": "eval_apptech_tab_control_windows",
+      "queries": [
+        "tab control powerbuilder page window properties",
+        "powerbuilder tab page control"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "tab control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_apptech_dde_dynamic_exchange",
+      "queries": [
+        "dde dynamic data exchange powerbuilder application",
+        "powerbuilder dde functions events"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "dde"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "dynamic data exchange"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_apptech_ole_control",
+      "queries": [
+        "ole object control window powerbuilder",
+        "ole automation server"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "ole"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "object"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_connpb_native_db_interface",
+      "queries": [
+        "powerbuilder native database interface connects to database",
+        "native database interface powerbuilder"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "native database interface"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_connpb_connection_profile",
+      "queries": [
+        "powerbuilder database profile definition connection parameters",
+        "database profile powerbuilder connection"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "database profile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_connpb_odbc_jdbc",
+      "queries": [
+        "odbc data source driver powerbuilder odbc administrator"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "odbc"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "data source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dbparm_async_dbparm",
+      "queries": [
+        "dbparm async parameter powerbuilder asynchronous processing",
+        "async dbparm powerbuilder"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "Async"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "DBParm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dbparm_commit_on_disconnect",
+      "queries": [
+        "CommitOnDisconnect dbparm parameter powerbuilder",
+        "CommitOnDisconnect powerbuilder"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "CommitOnDisconnect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dbparm_lock_timeout",
+      "queries": [
+        "lock timeout dbparm parameter powerbuilder",
+        "lock dbparm powerbuilder"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "lock"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "DBParm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dwprgug_dw_presentation_styles",
+      "queries": [
+        "datawindow presentation style powerbuilder tabular freeform grid",
+        "powerbuilder datawindow presentation style"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "presentation style"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dwprgug_dw_retrieve_method",
+      "queries": [
+        "datawindow retrieve method powerbuilder populates rows",
+        "retrieve datawindow powerbuilder method"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "retrieve"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "DataWindow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dwprgug_dw_errors",
+      "queries": [
+        "datawindow dberror event powerbuilder sqlcode sqlerrtext",
+        "dberror powerbuilder datawindow event"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "DBError"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "sqlerrtext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dwref_dw_retrieve_ref",
+      "queries": [
+        "retrieve method datawindow reference"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "Retrieve"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "method"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dwref_dw_update_ref",
+      "queries": [
+        "update method datawindow reference powerbuilder",
+        "datawindow update method reference"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "Update"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "method"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_dwref_dw_setfilter_ref",
+      "queries": [
+        "setfilter datawindow method powerbuilder filter criteria",
+        "powerbuilder setfilter datawindow filter"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "SetFilter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_objcont_listbox_control_props",
+      "queries": [
+        "listbox control powerbuilder items sorted multiselect property",
+        "listbox powerbuilder control property"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "listbox"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_objcont_statictext_control",
+      "queries": [
+        "statictext control powerbuilder text property display",
+        "powerbuilder statictext control"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "statictext"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_pbextref_ejb_connect_disconnect",
+      "queries": [
+        "ejb connection powerbuilder connect to server disconnect",
+        "powerbuilder ejb connection connect"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "ConnectToServer"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "DisconnectServer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_pbextref_pbdom_create_parse",
+      "queries": [
+        "pbdom document object model powerbuilder xml",
+        "powerbuilder pbdom xml parse"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "PBDOM"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "XML"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_pbnigref_pbni_types_mapping",
+      "queries": [
+        "pbni powerbuilder datatype mapping c plus plus",
+        "powerbuilder pbni datatype mapping"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "pbni"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "datatype"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "mapping"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_pbug_source_control_pb",
+      "queries": [
+        "source control system powerbuilder checks in checks out",
+        "powerbuilder source control check in"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "source control"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_pbug_inheritance_window",
+      "queries": [
+        "inheritance powerbuilder window ancestor user object",
+        "powerbuilder inheritance ancestor window"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "inheritance"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "ancestor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_pbug_debugger_pb",
+      "queries": [
+        "debugger breakpoint step over step into run to cursor"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "debugger"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "breakpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_psref_if_then_else",
+      "queries": [
+        "if then else end if powerscript conditional statement syntax"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "if"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "then"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_psref_for_next_loop",
+      "queries": [
+        "for next step loop powerscript syntax iteration"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "for"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "next"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "loop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_psref_choose_case_stmt",
+      "queries": [
+        "choose case powerbuilder powerscript conditional statement branching",
+        "powerscript choose case statement syntax"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "choose case"
+          ]
+        }
+      ]
+    }
+  ]
+}

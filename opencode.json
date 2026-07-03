@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "sybase-docs": {
+      "type": "local",
+      "command": ["venv/Scripts/python.exe", "-m", "sybase_mcp.server"],
+      "enabled": true,
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

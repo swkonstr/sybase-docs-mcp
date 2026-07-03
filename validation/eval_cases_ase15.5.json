@@ -1,0 +1,668 @@
+{
+  "version": 3,
+  "dataset": "ase15.5",
+  "document": {
+    "title": "Transact-SQL Users Guide",
+    "product": "Adaptive Server Enterprise",
+    "version": "15.5",
+    "document_id": "DC32300-01-1550-01",
+    "last_revised": "November 2009"
+  },
+  "default_top_k": 5,
+  "cases": [
+    {
+      "id": "cross_page_concept_integrity_constraints",
+      "queries": [
+        "Enforcing data integrity in databases integrity constraints",
+        "Transact-SQL provides a series of integrity constraints",
+        "data integrity requirement check validity uniqueness referential"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "provides several mechanisms for integrity enforcement"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "Enforce complex restrictions by referencing other columns"
+          ]
+        },
+        {
+          "type": "topic_consistency",
+          "scope": "top_5",
+          "keywords": [
+            "Chapter 7",
+            "Creating Databases and Tables"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross_page_table_code_note_linkage",
+      "queries": [
+        "Adding columns appends column IDs salesdetail table 7-5",
+        "alter table salesdetail add store_name default \"unknown\" not null",
+        "Because a table's column IDs change as columns are added and dropped",
+        "column IDs should never rely on them"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "Table 7-5",
+            "Column IDs of the salesdetail table"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "alter table salesdetail",
+            "add store_name",
+            "unknown"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "Because a table's column IDs change",
+            "should never rely on them"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross_page_note_warning_convertibility",
+      "queries": [
+        "Which datatypes can I convert timestamp datatype",
+        "You cannot convert an existing column datatype to the timestamp datatype",
+        "ALTER TABLE operation did not affect column",
+        "Modifying tables may prevent successful bulk copy of previous dump"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "cannot convert an existing column datatype to the timestamp datatype"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_15",
+          "keywords": [
+            "ALTER TABLE operation did not affect column"
+          ]
+        },
+        {
+          "type": "co_presence",
+          "scope": "top_5",
+          "groups": [
+            [
+              "Which datatypes can I convert"
+            ],
+            [
+              "timestamp datatype",
+              "cannot convert"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi_page_sp_help_output_continuity",
+      "queries": [
+        "Using sp_help on database objects publishers output",
+        "If you execute sp_help without supplying an object name",
+        "sp_help lists any indexes on a table",
+        "sp_helpconstraint to display information about integrity constraints",
+        "The attribute exp_row_size is not applicable to tables with allpages lock scheme"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "Using sp_help on database objects",
+            "sp_help [objname]"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_20",
+          "keywords": [
+            "sp_helpconstraint",
+            "integrity constraints"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "exp_row_size",
+            "allpages lock scheme"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi_page_incremental_transfer_script_output",
+      "queries": [
+        "sp_setup_table_transfer transfer_example",
+        "sp_configure max transfer history 5",
+        "transfer table transfer_example from ase",
+        "select sequence_id row_count spt_TableTransfer",
+        "alter table transfer_example set transfer table off"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "sp_setup_table_transfer",
+            "max transfer history"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_15",
+          "keywords": [
+            "transfer table transfer_example from",
+            "transfer table transfer_example to"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_15",
+          "keywords": [
+            "sequence_id",
+            "row_count"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_25",
+          "keywords": [
+            "set transfer table off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_blocks_function_datatypes",
+      "queries": [
+        "datatype conversion functions",
+        "convert",
+        "int to char"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "convert"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "int"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "char"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_blocks_scalar_aggregates",
+      "queries": [
+        "scalar aggregate function returns single value",
+        "vector aggregate",
+        "scalar aggregate"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "scalar aggregate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_blocks_statistical_aggregates",
+      "queries": [
+        "variance standard deviation statistical aggregate",
+        "variance stddev",
+        "statistical aggregate"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "statistical aggregate"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "variance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_blocks_textptr_textvalid",
+      "queries": [
+        "textptr unique pointer to text page",
+        "textptr image text unitext"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "textptr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_blocks_hextoint_strtobin",
+      "queries": [
+        "hextoint hexadecimal string to integer conversion",
+        "strtobin string to binary value conversion"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "hextoint"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_10",
+          "keywords": [
+            "strtobin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_commands_alter_table_syntax",
+      "queries": [
+        "alter table table name add column name datatype",
+        "alter table drop column"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "alter table"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_commands_create_index_clustered",
+      "queries": [
+        "create clustered index on table",
+        "create unique index"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "create"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "clustered index"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_commands_grant_revoke",
+      "queries": [
+        "grant permission on table to user",
+        "revoke permission from user"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "grant"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "revoke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_commands_if_else_control",
+      "queries": [
+        "if else begin end statements control of flow language",
+        "if exists begin select end else"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "if",
+            "else"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "begin",
+            "end"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_errMessageAdvRes_error_102_syntax",
+      "queries": [
+        "syntax error 102 incorrect syntax near",
+        "message 102 level 15"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "error 102"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_errMessageAdvRes_error_1204_locks",
+      "queries": [
+        "error 1204 lock request",
+        "number of locks per process"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "error 1204"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_sprocs_sp_help_object",
+      "queries": [
+        "sp_help returns information about database objects",
+        "sp_help objname"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "sp_help"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_sprocs_sp_who_users",
+      "queries": [
+        "sp_who reports information about users and processes",
+        "spid status"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "sp_who"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_sprocs_sp_configure_setting",
+      "queries": [
+        "sp_configure sets configuration parameters",
+        "sp_configure parameter"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "sp_configure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_sprocs_sp_rename_object",
+      "queries": [
+        "sp_rename changes the name of a user created object",
+        "sp_rename old name"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "sp_rename"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_tables_sysobjects_ref",
+      "queries": [
+        "sysobjects contains one row for each table view procedure",
+        "sysobjects description columns"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "sysobjects contains one row"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_tables_syscolumns_ref",
+      "queries": [
+        "syscolumns one row for each column in each table",
+        "syscolumns colid length"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "syscolumns"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_tables_sysindexes_ref",
+      "queries": [
+        "sysindexes one row for each clustered index",
+        "sysindexes nonclustered"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "sysindexes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_utility_bcp_utility_copy",
+      "queries": [
+        "bcp copies data between sybase server and file",
+        "bcp utility copies data between"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "bcp"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "copies data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_utility_isql_utility_client",
+      "queries": [
+        "isql interactive sql utility",
+        "isql command line options"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "isql"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_utility_dump_load_db",
+      "queries": [
+        "load database replaces"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "dump database"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_sqlug_join_ops",
+      "queries": [
+        "inner join equijoin natural join cross join outer join"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "inner"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "outer"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "join"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_sqlug_subquery_ops",
+      "queries": [
+        "subquery correlated subquery exists not exists"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "subquery"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "correlated"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval_sqlug_union_operator",
+      "queries": [
+        "union all combining results of two queries"
+      ],
+      "checks": [
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "union"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "scope": "top_5",
+          "keywords": [
+            "combining"
+          ]
+        }
+      ]
+    }
+  ]
+}
