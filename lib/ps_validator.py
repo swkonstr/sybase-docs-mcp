@@ -64,6 +64,7 @@ class PsPatternDB(BasePatternDB):
             "code": code,
             "product": product,
             "valid": True,
+            "errors": [],
             "warnings": [],
             "info": [],
         }
@@ -79,7 +80,7 @@ class PsPatternDB(BasePatternDB):
         if embedded_sqls:
             self._validate_embedded_sqls(embedded_sqls, result)
 
-        result["valid"] = len(result["warnings"]) == 0
+        result["valid"] = len(result.get("errors", [])) == 0
         return result
 
     # -- PS validation -------------------------------------------------

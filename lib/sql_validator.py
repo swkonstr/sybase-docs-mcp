@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import difflib
+import functools
 import json
 import re
 from pathlib import Path
@@ -83,6 +84,7 @@ class SqlPatternDB(BasePatternDB):
             )
         return compiled
 
+    @functools.cached_property
     def _all_known_function_names(self) -> list[str]:
         """Return sorted list of documented ASE function names for did-you-mean."""
         names = set(self.functions.keys()) | self.syntax_functions
@@ -114,9 +116,10 @@ class SqlPatternDB(BasePatternDB):
         if not parsed:
             return result
 
-        self._check_alien_dialect(code, parsed, result)
+        all_funcs = extract_functions(code)
+        self._check_alien_dialect(code, parsed, all_funcs, result)
         for stmt in parsed:
-            self._check_statement(stmt, result)
+            self._check_statement(stmt, all_funcs, result)
         self._check_raw_code(code, result)
 
         result["valid"] = len(result["errors"]) == 0
@@ -126,12 +129,13 @@ class SqlPatternDB(BasePatternDB):
         self,
         code: str,
         parsed: tuple[sqlparse.sql.Statement, ...],
+        all_funcs: list[str],
         result: dict,
     ) -> None:
         """Detect constructs from other SQL dialects and emit hard errors."""
         # Function-level alien constructs
         if self.alien_functions:
-            funcs = set(extract_functions(code))
+            funcs = set(all_funcs)
             for func in sorted(funcs):
                 meta = self.alien_functions.get(func)
                 if meta is not None:
@@ -195,9 +199,11 @@ class SqlPatternDB(BasePatternDB):
             "message": f"[alien {dialect}] {message}",
         })
 
-    def _check_statement(self, stmt: sqlparse.sql.Statement, result: dict) -> None:
-        functions = set(extract_functions(str(stmt)))
-        known_names = self._all_known_function_names()
+    def _check_statement(
+        self, stmt: sqlparse.sql.Statement, all_funcs: list[str], result: dict
+    ) -> None:
+        functions = set(all_funcs)
+        known_names = self._all_known_function_names
         for func in sorted(functions):
             if func in _NOT_FUNCTIONS:
                 continue

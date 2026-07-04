@@ -26,7 +26,7 @@ def test_empty_db_no_crash() -> None:
     db = PsPatternDB(product="pb12.5")
     result = db.validate_code("MessageBox('Title')", product="pb12.5")
     assert result["code"] == "MessageBox('Title')"
-    # With empty DB every function is unknown -> valid=False, warnings contain unknown_function
+    # With empty DB every function is unknown -> warnings contain unknown_function
     assert len(result["warnings"]) >= 0
 
 

@@ -261,6 +261,7 @@ def validate_code(code: str, product: str = "ase15.5") -> dict:
               and optional 'did_you_mean')
             - "multi_row_values": INSERT...VALUES with multiple rows (ASE 15.7+)
             - "parse_error": sqlparse could not parse the code
+          Note: warnings do NOT affect 'valid' — they are soft hints.
         - info: list of dicts with 'type' and 'message'. Types:
             - "syntax_ref": function found in syntax reference (layer 2)
             - "unknown_statement": statement type not in code examples
